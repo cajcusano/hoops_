@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoops Actions Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1220; --panel:#131c2e; --panel2:#18233a; --line:#26324a; --ink:#eef2f8; --mute:#93a0b8;
+  --orange:#ff8a3d; --cut:#f4f6fb; --drib:#ffd25e; --pass:#ff8a3d; --scr:#4fd1e8;
+  --court:#1a2a47; --court2:#1f3254; --courtline:rgba(255,255,255,.42);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.app{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:30px;letter-spacing:.5px;margin:0;text-transform:uppercase}
+h1 span{color:var(--orange)}
+header p{margin:0;color:var(--mute);font-size:14px}
+.layout{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.layout{grid-template-columns:260px 1fr}}
+
+/* list */
+.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+.cat.on{background:var(--orange);border-color:var(--orange);color:#1b0f05}
+.list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.list::-webkit-scrollbar{display:none}
+@media(min-width:900px){.list{flex-direction:column;overflow:visible}}
+.item{flex:none;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 12px;cursor:pointer;min-width:130px}
+.item b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.item small{color:var(--mute);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.item.on{border-color:var(--orange);box-shadow:inset 3px 0 0 var(--orange)}
+
+/* main */
+.main{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:14px}
+@media(min-width:1100px){.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange)}
+h2{font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1;margin:4px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.tag{color:#c9d2e3;margin:0;font-size:15px;line-height:1.45}
+.courtwrap{position:relative;background:var(--court);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+svg.court{display:block;width:100%;height:auto;touch-action:manipulation}
+.caption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(8,13,25,.86);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 11px;font-size:13.5px;line-height:1.35;min-height:38px}
+.caption .n{display:inline-block;background:var(--orange);color:#1b0f05;font-weight:800;border-radius:6px;padding:0 6px;margin-right:6px;font-size:12px}
+.controls{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;height:40px;min-width:44px;padding:0 12px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:#3b4a69}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#1b0f05;min-width:92px}
+.btn svg{width:16px;height:16px}
+.spacer{flex:1}
+.speed{font-size:13px}
+.prog{height:4px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--orange)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li{display:flex;gap:10px;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14px;line-height:1.4;color:#c6cfdf;transition:border-color .2s,background .2s}
+.steps li .num{flex:none;width:22px;height:22px;border-radius:6px;background:#22304c;color:var(--mute);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps li.on{border-color:var(--orange);background:#22233a;color:var(--ink)}
+.steps li.on .num{background:var(--orange);color:#1b0f05}
+.steps li.done{color:#9aa6bc}
+h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.8px;font-size:18px;margin:16px 0 8px;color:#dfe5f0}
+h3:first-child{margin-top:0}
+.why{margin:0;color:#c6cfdf;font-size:14.5px;line-height:1.55}
+.reads{margin:0;padding-left:18px;color:#c6cfdf;font-size:14px;line-height:1.55}
+.reads li{margin-bottom:4px}
+.reads b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:38px;height:16px}
+.foot{color:var(--mute);font-size:12px;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Hoops <span>Actions</span></h1>
+    <p>Animated breakdowns of the screens, cuts and sets used at the highest levels.</p>
+  </header>
+  <div class="layout">
+    <aside class="side">
+      <div class="cats" id="cats"></div>
+      <div class="list" id="list"></div>
+    </aside>
+    <main class="main">
+      <section>
+        <div class="kicker" id="kicker"></div>
+        <h2 id="title"></h2>
+        <p class="tag" id="tagline"></p>
+        <div style="height:12px"></div>
+        <div class="courtwrap">
+          <svg class="court" id="court" viewBox="0 0 500 420" aria-label="Animated court diagram"></svg>
+          <div class="caption" id="caption"></div>
+        </div>
+        <div class="prog"><i id="progbar"></i></div>
+        <div class="controls">
+          <button class="btn" id="prev" title="Previous step (←)"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+          <button class="btn primary" id="play" title="Play / pause (space)"></button>
+          <button class="btn" id="next" title="Next step (→)"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button>
+          <button class="btn" id="restart" title="Restart"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 8a5 5 0 1 0 1.6-3.7"/><path fill="currentColor" d="M2 1v5h5z"/></svg></button>
+          <div class="spacer"></div>
+          <button class="btn speed" id="speed" title="Playback speed">1×</button>
+        </div>
+        <div class="legend" id="legend"></div>
+      </section>
+      <section>
+        <h3>Step by step</h3>
+        <ol class="steps" id="steps"></ol>
+        <h3>Why it works</h3>
+        <p class="why" id="why"></p>
+        <h3>Reads &amp; counters</h3>
+        <ul class="reads" id="reads"></ul>
+        <p class="foot">Diagrams show the offense only. 1 = point guard, 2 = shooting guard, 3 = small forward, 4 = power forward, 5 = center. The orange ring marks who has the ball.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ---------- Court spots (basket at top, half-court toward bottom) ---------- */
+const S = {
+  TOP:[250,335], LS:[160,318], RS:[340,318], LW:[75,215], RW:[425,215],
+  LC:[45,35], RC:[455,35], LB:[165,85], RB:[335,85], LE:[172,190], RE:[328,190]
+};
+
+/* ---------- Play library ----------
+ move act: {p, to, via?, s:'cut'|'drib'|'scr', at?:[a,b], bar?:deg, bs?:±1}
+ pass act: {pass:[from,to], at?:[a,b], h?:true (handoff)}                      */
+const PLAYS = [
+{
+  id:'pick-and-roll', name:'Pick & Roll', cat:'Ball screens',
+  tag:'A big screens the ball handler\'s defender, then rolls hard to the rim. The foundation of modern offense.',
+  setup:{1:S.TOP,2:S.LW,3:S.RC,4:S.LC,5:S.RE}, ball:'1',
+  steps:[
+    {text:'5 sprints up and sets a ball screen on 1\'s defender.', acts:[{p:'5',to:[284,310],s:'scr',bar:70,bs:1}]},
+    {text:'1 dribbles tight off the screen (shoulder to hip). 5 "rolls" to the rim behind the defense.', dur:1900, acts:[
+      {p:'1',to:[395,252],via:[330,350],s:'drib'},
+      {p:'5',to:[268,80],via:[300,200],s:'cut',at:[.25,1]}]},
+    {text:'Two defenders are on the ball, so 1 hits the rolling 5 for a layup or lob.', acts:[{pass:['1','5']}]}
+  ],
+  why:'It forces two defenders to deal with two attackers at once. If both stay with the ball, the roller is open; if one leaves to stop the roller, the ball handler has a lane or a jumper. Every coverage gives something up.',
+  reads:[
+    '<b>Drop coverage</b> (big sags back): 1 pulls up for a mid-range or floater.',
+    '<b>Switch:</b> attack the mismatch, either guard vs. big on the perimeter or big vs. guard in the post.',
+    '<b>Blitz/trap:</b> quick pass to the roller, who plays 4-on-3 going downhill.'
+  ]
+},
+{
+  id:'pick-and-pop', name:'Pick & Pop', cat:'Ball screens',
+  tag:'Same ball screen, but the screener drifts out to the three-point line instead of rolling.',
+  setup:{1:S.TOP,2:S.LW,3:S.RC,4:S.RE,5:S.LB}, ball:'1',
+  steps:[
+    {text:'4 (a big who can shoot) sets the ball screen for 1.', acts:[{p:'4',to:[284,310],s:'scr',bar:70,bs:1}]},
+    {text:'1 attacks off the screen. Instead of rolling, 4 "pops" back behind the arc into open space.', dur:1900, acts:[
+      {p:'1',to:[395,252],via:[330,350],s:'drib'},
+      {p:'4',to:[205,350],via:[250,345],s:'cut',at:[.3,1]}]},
+    {text:'4\'s defender helped on the drive, so 1 kicks it back to 4 for an open three.', acts:[{pass:['1','4']}]}
+  ],
+  why:'Big defenders like to protect the paint. When the screener can shoot, his defender has to choose between helping on the drive and recovering out to the arc, and he can\'t do both.',
+  reads:[
+    '<b>Big sags to help:</b> pop pass for the three.',
+    '<b>Big stays home with the popper:</b> 1 has a clear driving lane.',
+    '<b>Switch:</b> the popper can post the smaller defender or attack a closeout.'
+  ]
+},
+{
+  id:'spain-pick-and-roll', name:'Spain P&R', cat:'Ball screens',
+  tag:'A pick and roll where a shooter back-screens the roller\'s defender, then pops for three. Named after the Spanish national team.',
+  setup:{1:S.TOP,2:S.LW,3:S.RC,4:S.LC,5:S.RE}, ball:'1',
+  steps:[
+    {text:'5 sets a ball screen for 1.', acts:[{p:'5',to:[284,310],s:'scr',bar:70,bs:1}]},
+    {text:'1 attacks, 5 rolls. 2 sneaks in behind the roll and back-screens the defender trying to stay with 5.', dur:2100, acts:[
+      {p:'1',to:[395,252],via:[330,350],s:'drib'},
+      {p:'5',to:[262,74],via:[300,200],s:'cut',at:[0,.75]},
+      {p:'2',to:[255,262],via:[160,282],s:'scr',at:[.3,1],bar:0,bs:1}]},
+    {text:'After the back screen, 2 pops up to the top of the key.', acts:[{p:'2',to:[205,350],via:[225,320],s:'cut'}]},
+    {text:'Defense is scrambled: 1 throws it to 2 for the three (or lobs to 5 if his man got hit).', acts:[{pass:['1','2']}]}
+  ],
+  why:'The back screen hits the big defender who is trying to recover to the roller, which often leaves 5 open for a lob. The man guarding 2 usually helps on that screen, so 2 is open on the pop. Three actions happen in one place.',
+  reads:[
+    '<b>Roller\'s defender gets screened:</b> lob to 5.',
+    '<b>2\'s defender helps on the roller:</b> 2 is open for three.',
+    '<b>Everyone switches:</b> 1 attacks whatever mismatch is left on the ball.'
+  ]
+},
+{
+  id:'horns', name:'Horns', cat:'Ball screens',
+  tag:'A set: two bigs at the elbows, two shooters in the corners, point guard up top. Then the guard picks a side.',
+  setup:{1:[250,412],2:S.LC,3:S.RC,4:S.LE,5:S.RE}, ball:'1',
+  steps:[
+    {text:'1 brings it up. The bigs (4, 5) sit at the elbows like horns; 2 and 3 spot up in the corners.', acts:[{p:'1',to:[250,335],s:'drib'}]},
+    {text:'5 steps up to set a ball screen.', acts:[{p:'5',to:[284,310],s:'scr',bar:70,bs:1}]},
+    {text:'1 uses the screen and 5 rolls. 4 lifts to the top so his defender can\'t camp in the paint.', dur:1900, acts:[
+      {p:'1',to:[395,252],via:[330,350],s:'drib'},
+      {p:'5',to:[268,80],via:[300,200],s:'cut',at:[.25,1]},
+      {p:'4',to:[195,345],via:[170,300],s:'cut',at:[.2,1]}]},
+    {text:'1 hits 5 on the roll, or swings to 4 at the top to reverse the ball.', acts:[{pass:['1','5']}]}
+  ],
+  why:'Horns gives you a ball screen from either side, a second big ready to pop or dive, and shooters in both corners to keep help defenders honest. It\'s really a launching point for dozens of plays.',
+  reads:[
+    '<b>Defense loads up on the ball screen:</b> pass to the other big at the top or elbow.',
+    '<b>Corner defenders help:</b> kick to the corner three.',
+    '<b>Denied entry:</b> 1 can go away from the screen and the elbows run a handoff or cut instead.'
+  ]
+},
+{
+  id:'ram', name:'Ram Screen', cat:'Ball screens',
+  tag:'A "screen for the screener": a teammate screens the big\'s defender right before the big sets a ball screen.',
+  setup:{1:S.TOP,2:S.RC,3:S.LW,4:S.LE,5:S.LB}, ball:'1',
+  steps:[
+    {text:'4 sets a "ram" screen on 5\'s defender. 5 comes off it on the way to set a ball screen.', dur:2000, acts:[
+      {p:'4',to:[176,168],s:'scr',bar:-10,bs:-1,at:[0,.4]},
+      {p:'5',to:[284,310],via:[235,170],s:'scr',at:[.3,1],bar:70,bs:1}]},
+    {text:'5\'s defender is a step late, so 1 turns the corner and 5 rolls free. 4 spaces out.', dur:1900, acts:[
+      {p:'1',to:[395,252],via:[330,350],s:'drib'},
+      {p:'5',to:[268,80],via:[300,200],s:'cut',at:[.25,1]},
+      {p:'4',to:[195,345],via:[165,260],s:'cut',at:[.2,1]}]},
+    {text:'1 finds 5 rolling to the rim.', acts:[{pass:['1','5']}]}
+  ],
+  why:'Pick-and-roll coverage depends on the screener\'s defender being in position early. The ram screen knocks him off schedule, so the ball screen happens before the defense is set.',
+  reads:[
+    '<b>Big defender is late:</b> 1 turns the corner downhill.',
+    '<b>Defense switches the ram:</b> now a small defender is guarding the screener; roll and post him.',
+    '<b>Help comes from 4\'s man:</b> 4 is open spotting up.'
+  ]
+},
+{
+  id:'ghost-screen', name:'Ghost Screen', cat:'Ball screens',
+  tag:'The screener fakes a ball screen and never makes contact, slipping out to the arc instead.',
+  setup:{1:S.TOP,2:S.LW,3:S.RC,4:S.RE,5:S.LB}, ball:'1',
+  steps:[
+    {text:'4 sprints up as if he is going to set a ball screen for 1.', acts:[{p:'4',to:[292,292],s:'cut'}]},
+    {text:'Before contact, 4 "ghosts" the screen and drifts out to the wing.', acts:[{p:'4',to:[420,270],via:[345,300],s:'cut'}]},
+    {text:'The defense reacted to a screen that never happened, so 1 hits 4 for an open three.', acts:[{pass:['1','4']}]}
+  ],
+  why:'Defenses that switch or "show" early commit before the screen arrives. Ghosting punishes that anticipation: two defenders end up on the ball while the screener walks into open space.',
+  reads:[
+    '<b>Defenders pre-switch or show:</b> the ghost is wide open.',
+    '<b>Big stays attached:</b> 1 has a one-on-one with an empty side.',
+    'Most dangerous with shooters as the fake screener (guard-guard ghosts).'
+  ]
+},
+{
+  id:'dribble-handoff', name:'Dribble Handoff', cat:'Handoffs',
+  tag:'A big dribbles toward a guard and hands the ball off, becoming a screen in the same motion (DHO).',
+  setup:{5:S.TOP,2:S.RW,1:S.LW,3:S.LC,4:S.RC}, ball:'5',
+  steps:[
+    {text:'5 dribbles toward the wing while 2 comes up to meet him.', dur:1800, acts:[
+      {p:'5',to:[348,282],s:'drib'},
+      {p:'2',to:[392,302],via:[435,280],s:'cut',at:[.35,1]}]},
+    {text:'5 hands the ball to 2, then plants as a screen on 2\'s defender.', acts:[
+      {pass:['5','2'],h:true,at:[0,.5]},
+      {p:'5',to:[340,272],s:'scr',bar:60,bs:-1,at:[.4,1]}]},
+    {text:'2 turns the corner and attacks downhill. 5 rolls to the opposite block.', dur:1900, acts:[
+      {p:'2',to:[285,95],via:[340,170],s:'drib'},
+      {p:'5',to:[195,105],via:[260,230],s:'cut',at:[.3,1]}]},
+    {text:'If the help comes, 2 dumps it off to 5.', acts:[{pass:['2','5']}]}
+  ],
+  why:'It works like a pick and roll, but the ball handler is already moving at full speed when he gets the ball, and the screen comes right where his defender is chasing him.',
+  reads:[
+    '<b>Defender goes under the handoff:</b> shoot it right off the catch.',
+    '<b>Defender jumps the handoff:</b> 5 keeps it and drives ("keep"), or 2 cuts backdoor.',
+    '<b>Switch:</b> 5 rolls on the smaller defender.'
+  ]
+},
+{
+  id:'chicago', name:'Chicago Action', cat:'Handoffs',
+  tag:'A pin-down screen that flows straight into a dribble handoff. The shooter catches on the move.',
+  setup:{5:[245,340],2:S.LB,4:S.LE,1:S.RW,3:S.RC}, ball:'5',
+  steps:[
+    {text:'4 sets a pin-down (down screen) for 2 on the left block.', acts:[{p:'4',to:[152,140],s:'scr',bar:0,bs:-1}]},
+    {text:'2 runs off the pin-down toward the wing.', acts:[{p:'2',to:[100,262],via:[100,150],s:'cut'}]},
+    {text:'Without stopping, 2 flows into a handoff with 5 coming his way.', dur:1800, acts:[
+      {p:'5',to:[155,308],s:'drib',at:[0,.6]},
+      {p:'2',to:[115,284],s:'cut',at:[0,.5]},
+      {pass:['5','2'],h:true,at:[.6,.85]}]},
+    {text:'2 comes off the handoff downhill with a full head of steam.', dur:1800, acts:[
+      {p:'2',to:[235,112],via:[175,215],s:'drib'},
+      {p:'5',to:[300,200],via:[220,290],s:'cut',at:[.3,1]}]}
+  ],
+  why:'Two screens in a row on the same defender. If he fights over the pin-down, he\'s chasing into the handoff. The shooter never has to stop and set his feet against a set defense.',
+  reads:[
+    '<b>Defender trails:</b> drive or pull up off the handoff.',
+    '<b>Defender goes under:</b> catch-and-shoot three.',
+    '<b>Defense switches:</b> 5 rolls or seals the smaller defender.'
+  ]
+},
+{
+  id:'pin-down', name:'Pin-Down', cat:'Off-ball screens',
+  tag:'A down screen: the screener faces the baseline and "pins" the shooter\'s defender so the shooter can pop to the wing.',
+  setup:{1:S.RS,2:S.LB,4:S.LE,5:S.RB,3:S.RC}, ball:'1',
+  steps:[
+    {text:'4 goes down toward the baseline and screens 2\'s defender.', acts:[{p:'4',to:[152,140],s:'scr',bar:0,bs:-1}]},
+    {text:'2 runs his man into the screen and pops out to the wing.', acts:[{p:'2',to:[70,238],via:[100,140],s:'cut'}]},
+    {text:'1 swings it to 2 for the catch-and-shoot.', acts:[{pass:['1','2']}]}
+  ],
+  why:'The shooter starts near the basket, where his defender has to stay close, then sprints away using a teammate\'s body as a wall. It\'s the bread-and-butter way to free shooters.',
+  reads:[
+    '<b>Defender trails right behind:</b> curl tight around the screen toward the rim.',
+    '<b>Defender goes under the screen:</b> pop out for the three.',
+    '<b>Defender cheats over the top:</b> fade (flare) to the corner.'
+  ]
+},
+{
+  id:'flare', name:'Flare Screen', cat:'Off-ball screens',
+  tag:'A screen that lets the shooter drift away from the ball into open space, often for a skip pass.',
+  setup:{1:S.LW,2:S.TOP,4:S.RE,5:S.LB,3:S.RC}, ball:'1',
+  steps:[
+    {text:'Ball on the left wing. 4 comes up and screens 2\'s defender, with his back to the side 2 is heading toward.', acts:[{p:'4',to:[292,286],s:'scr',bar:100,bs:1}]},
+    {text:'2 "flares" (fades) away from the ball toward the right wing.', acts:[{p:'2',to:[430,252],via:[350,368],s:'cut'}]},
+    {text:'1 throws the skip pass over the defense to 2 for three.', acts:[{pass:['1','2']}]}
+  ],
+  why:'Defenders stay on the ball side to help. A flare uses that against them: the shooter moves away from the ball, and his defender has to get through a screen while running the wrong way.',
+  reads:[
+    '<b>Defender gets screened:</b> skip pass for the three.',
+    '<b>Defender jumps over to beat the flare:</b> 2 cuts backdoor, or 4 slips to the rim.',
+    '<b>Switch:</b> 4 is now guarded by a smaller player; seal and post.'
+  ]
+},
+{
+  id:'flex', name:'Flex Screen', cat:'Off-ball screens',
+  tag:'A baseline back screen for a corner player cutting across the lane, followed by a down screen for the screener ("screen the screener").',
+  setup:{1:S.LS,2:S.RS,3:S.LC,5:S.LB,4:S.RC}, ball:'1',
+  steps:[
+    {text:'1 reverses the ball to 2.', acts:[{pass:['1','2']}]},
+    {text:'5 sets the flex screen on the block. 3 cuts along the baseline to the other block for a layup look.', dur:2000, acts:[
+      {p:'5',to:[138,72],s:'scr',bar:90,bs:1,at:[0,.4]},
+      {p:'3',to:[318,92],via:[170,18],s:'cut',at:[.35,1]}]},
+    {text:'Screen the screener: 1 sets a down screen and 5 pops up to the top.', dur:1900, acts:[
+      {p:'1',to:[150,165],s:'scr',bar:0,bs:-1,at:[0,.55]},
+      {p:'5',to:[210,322],via:[78,220],s:'cut',at:[.4,1]}]},
+    {text:'2 hits 3 on the flex cut, or 5 at the top for a jumper or the next reversal.', acts:[{pass:['2','5']}]}
+  ],
+  why:'Each pass triggers a cut and a screen, and the screener immediately receives a screen himself. That keeps defenders busy. It\'s the core of the Flex continuity offense, which can run over and over until something opens.',
+  reads:[
+    '<b>Cutter\'s defender trails:</b> layup on the ball-side block.',
+    '<b>Defense helps on the cutter:</b> 5 is open off the down screen.',
+    '<b>Defense switches the flex screen:</b> post up the mismatch on the block.'
+  ]
+},
+{
+  id:'stagger', name:'Stagger Screen', cat:'Off-ball screens',
+  tag:'Two screens set one after the other along the shooter\'s path, so his defender has to fight through both.',
+  setup:{1:S.RW,2:[250,62],5:[175,108],4:[112,185],3:S.RC}, ball:'1',
+  steps:[
+    {text:'5 and 4 set up a staggered line of screens on the left side.', acts:[
+      {p:'5',to:[178,118],s:'scr',bar:-55,bs:1},
+      {p:'4',to:[118,192],s:'scr',bar:-30,bs:1}]},
+    {text:'2 runs off 5\'s screen, then 4\'s, and up to the wing.', dur:2000, acts:[{p:'2',to:[62,282],via:[[205,140],[150,235]],s:'cut'}]},
+    {text:'1 skips it to 2 on the catch.', acts:[{pass:['1','2']}]}
+  ],
+  why:'One screen can be fought through. Two in a row, spaced apart, means the defender gets hit again just as he recovers from the first. Elite shooters use staggers to get clean looks.',
+  reads:[
+    '<b>Defender trails both screens:</b> curl to the middle for a jumper.',
+    '<b>Defender cuts under:</b> pop wide for three.',
+    '<b>Second screener\'s man helps:</b> 4 slips to the rim.'
+  ]
+},
+{
+  id:'floppy', name:'Floppy', cat:'Off-ball screens',
+  tag:'The shooter starts under the basket and picks a side: a single screen on one side or a double screen on the other.',
+  setup:{1:S.TOP,2:[250,62],4:[165,100],5:[168,135],3:[335,95]}, ball:'1',
+  steps:[
+    {text:'Setup: 4 and 5 form a double screen on the left; 3 is a single screen on the right. 2 waits under the rim.', acts:[
+      {p:'4',to:[150,110],s:'scr',bar:90,bs:1},
+      {p:'5',to:[150,142],s:'scr',bar:90,bs:1},
+      {p:'3',to:[350,122],s:'scr',bar:90,bs:-1}]},
+    {text:'2 reads his defender and runs off the double screen to the left wing.', dur:1900, acts:[{p:'2',to:[70,262],via:[[150,48],[92,110]],s:'cut'}]},
+    {text:'1 delivers the pass for the catch-and-shoot.', acts:[{pass:['1','2']}]}
+  ],
+  why:'The defender can\'t cheat to one side because the shooter has two options and decides late. A double screen is very hard to get around.',
+  reads:[
+    '<b>Defender cheats toward the double:</b> go the other way off the single.',
+    '<b>Defender trails:</b> curl off the double toward the elbow.',
+    '<b>Screeners\' defenders help:</b> 3 or 5 seals and posts.'
+  ]
+},
+{
+  id:'elevator', name:'Elevator Screen', cat:'Off-ball screens',
+  tag:'Two screeners stand apart. The shooter sprints through the gap and they close together behind him like elevator doors.',
+  setup:{1:S.RW,2:[250,72],4:[200,258],5:[300,258],3:S.LC}, ball:'1',
+  steps:[
+    {text:'4 and 5 stand side by side with a gap between them. 2 sprints up through the "elevator doors" and the doors slam shut on his defender.', dur:2200, acts:[
+      {p:'2',to:[250,348],via:[250,200],s:'cut'},
+      {p:'4',to:[233,262],s:'scr',bar:0,bs:-1,at:[.62,.88]},
+      {p:'5',to:[267,262],s:'scr',bar:0,bs:-1,at:[.62,.88]}]},
+    {text:'2 catches at the top with his defender stuck behind the doors.', acts:[{pass:['1','2']}]}
+  ],
+  why:'The defender chases into the gap and the gap disappears. It\'s a timing play, mostly run out of timeouts or for a team\'s best shooter.',
+  reads:[
+    '<b>Defender goes around the screeners:</b> wide open three.',
+    '<b>Defense switches:</b> one screener slips to the rim.',
+    'Timing is everything: close too early and the shooter can\'t get through.'
+  ]
+},
+{
+  id:'zipper', name:'Zipper Cut', cat:'Off-ball screens',
+  tag:'A player at the block cuts straight up the lane line to the top, usually off a down screen, to catch the ball.',
+  setup:{1:S.RW,2:S.LB,4:S.LE,5:S.RB,3:S.LC}, ball:'1',
+  steps:[
+    {text:'4 drops down to screen 2\'s defender.', acts:[{p:'4',to:[195,150],s:'scr',bar:0,bs:-1}]},
+    {text:'2 "zips" straight up the lane line to the top of the key.', acts:[{p:'2',to:[205,335],via:[148,210],s:'cut'}]},
+    {text:'1 swings it to 2 up top to start the next action.', acts:[{pass:['1','2']}]}
+  ],
+  why:'It\'s a simple way to get a guard the ball at the top against pressure, often used to start a set or get a shooter moving downhill into a handoff or ball screen.',
+  reads:[
+    '<b>Defender trails:</b> catch and attack the closeout.',
+    '<b>Defender denies the zip:</b> 2 goes backdoor to the rim.',
+    'Commonly flows straight into a pick and roll with 4.'
+  ]
+},
+{
+  id:'hammer', name:'Hammer', cat:'Off-ball screens',
+  tag:'A baseline drive while a weak-side screener knocks the help defender away, so the shooter can drift to the corner for a kick-out three.',
+  setup:{1:S.RW,2:[80,175],4:S.LB,5:[250,200],3:[190,335]}, ball:'1',
+  steps:[
+    {text:'1 drives hard along the baseline, pulling the help defense in.', dur:1800, acts:[{p:'1',to:[332,62],via:[458,105],s:'drib'}]},
+    {text:'4 sets the "hammer" screen on 2\'s defender, who is helping in the lane. 2 drifts to the corner.', dur:1900, acts:[
+      {p:'4',to:[112,98],s:'scr',bar:80,bs:-1,at:[0,.45]},
+      {p:'2',to:[42,34],via:[40,125],s:'cut',at:[.3,1]}]},
+    {text:'1 throws it across the baseline to 2 for the corner three.', acts:[{pass:['1','2']}]}
+  ],
+  why:'The help defender on the weak side has to stop the drive. The moment he steps in, the hammer screen walls him off, and the corner three is the shortest three on the floor. Made famous by the San Antonio Spurs.',
+  reads:[
+    '<b>Helper gets screened:</b> corner three.',
+    '<b>No help comes:</b> 1 finishes at the rim.',
+    '<b>Defense switches the hammer:</b> 4 seals for a dump-off.'
+  ]
+},
+{
+  id:'iverson', name:'Iverson Cut', cat:'Cuts',
+  tag:'A wing cuts across the top of the key over two screens at the elbows to catch on the opposite wing. Named for Allen Iverson\'s 76ers.',
+  setup:{1:[250,352],2:S.LW,3:S.RC,4:S.LE,5:S.RE}, ball:'1',
+  steps:[
+    {text:'4 and 5 step up at the elbows. 2 cuts across the top, rubbing off both bigs.', dur:2200, acts:[
+      {p:'4',to:[180,205],s:'scr',bar:90,bs:1,at:[0,.35]},
+      {p:'5',to:[320,205],s:'scr',bar:90,bs:1,at:[0,.35]},
+      {p:'2',to:[428,215],via:[250,268],s:'cut',at:[.2,1]}]},
+    {text:'2 catches on the right wing on the move.', acts:[{pass:['1','2']}]}
+  ],
+  why:'It gets a scorer the ball on the move with a head start on his defender, already in position to attack or flow into a ball screen with 5.',
+  reads:[
+    '<b>Defender trails:</b> catch and drive the closeout.',
+    '<b>Defender cuts underneath:</b> catch-and-shoot.',
+    'Often flows into a pick and roll with the second big.'
+  ]
+},
+{
+  id:'ucla-cut', name:'UCLA Cut', cat:'Cuts',
+  tag:'The guard passes to the wing, then cuts to the rim off a back screen from the high post. From John Wooden\'s UCLA teams.',
+  setup:{1:S.TOP,2:S.RW,5:S.RE,3:S.LW,4:S.LC}, ball:'1',
+  steps:[
+    {text:'1 passes to 2 on the wing.', acts:[{pass:['1','2']}]},
+    {text:'5 steps up and back-screens 1\'s defender. 1 cuts hard to the rim off 5\'s shoulder.', dur:2000, acts:[
+      {p:'5',to:[292,248],s:'scr',bar:0,bs:1,at:[0,.4]},
+      {p:'1',to:[268,78],via:[268,250],s:'cut',at:[.3,1]}]},
+    {text:'2 lobs or bounces it to 1 at the rim.', acts:[{pass:['2','1']}]}
+  ],
+  why:'Defenders relax after their man passes. A back screen hits them when they can\'t see it coming, and the cutter gets a clean path to the basket.',
+  reads:[
+    '<b>Defender gets screened:</b> layup or lob.',
+    '<b>Defense switches:</b> 5 pops to the top or posts the guard.',
+    '<b>Denied:</b> 1 posts up on the block or clears to the corner.'
+  ]
+}
+];
+
+/* ---------- Geometry helpers ---------- */
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function bez(a,u){
+  const P0=a.from,P3=a.to;
+  if(!a.via) return lerp(P0,P3,u);
+  if(typeof a.via[0]==='number'){const m=1-u;return[m*m*P0[0]+2*m*u*a.via[0]+u*u*P3[0], m*m*P0[1]+2*m*u*a.via[1]+u*u*P3[1]];}
+  const [C1,C2]=a.via,m=1-u;
+  return[m*m*m*P0[0]+3*m*m*u*C1[0]+3*m*u*u*C2[0]+u*u*u*P3[0], m*m*m*P0[1]+3*m*m*u*C1[1]+3*m*u*u*C2[1]+u*u*u*P3[1]];
+}
+const local=(a,prog)=>{const[s,e]=a.at||[0,1];return clamp((prog-s)/(e-s));};
+
+const GAP=500, HOLD=2000;
+function prepare(play){
+  let pos={}; for(const k in play.setup) pos[k]=play.setup[k].slice();
+  let ball=play.ball; play.snaps=[]; play.starts=[]; let t=0;
+  play.steps.forEach(st=>{
+    st.dur=st.dur||1500;
+    play.snaps.push({pos:JSON.parse(JSON.stringify(pos)),ball});
+    st.acts.forEach(a=>{ if(a.p){a.from=pos[a.p].slice();} });
+    st.acts.forEach(a=>{ if(a.p) pos[a.p]=a.to.slice(); if(a.pass) ball=a.pass[1]; });
+    play.starts.push(t); t+=st.dur+GAP;
+  });
+  play.total=t-GAP+HOLD;
+}
+PLAYS.forEach(prepare);
+
+function posAt(play,i,p,prog){
+  const a=play.steps[i].acts.find(x=>x.p===p);
+  if(!a) return play.snaps[i].pos[p];
+  return bez(a,ease(local(a,prog)));
+}
+
+/* ---------- SVG ---------- */
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('court');
+const COLORS={cut:'#f4f6fb',drib:'#ffd25e',pass:'#ff8a3d',scr:'#4fd1e8'};
+function courtMarkup(){
+  const L='var(--courtline)';
+  let m=`<defs>`;
+  for(const k of ['cut','drib','pass']) m+=`<marker id="ar-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${COLORS[k]}"/></marker>`;
+  m+=`<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".75" stop-color="#1a2a47" stop-opacity="0"/><stop offset="1" stop-color="#1a2a47" stop-opacity=".9"/></linearGradient></defs>`;
+  m+=`<rect x="0" y="0" width="500" height="420" fill="var(--court)"/>`;
+  m+=`<rect x="170" y="0" width="160" height="190" fill="var(--court2)" stroke="${L}" stroke-width="2"/>`;
+  m+=`<path d="M190,190 A60,60 0 0 0 310,190" fill="none" stroke="${L}" stroke-width="2"/>`;
+  m+=`<path d="M190,190 A60,60 0 0 1 310,190" fill="none" stroke="${L}" stroke-width="2" stroke-dasharray="7 7"/>`;
+  m+=`<path d="M30,0 L30,142 A237.5,237.5 0 0 0 470,142 L470,0" fill="none" stroke="${L}" stroke-width="2"/>`;
+  m+=`<path d="M210,52.5 A40,40 0 0 0 290,52.5" fill="none" stroke="${L}" stroke-width="1.5"/>`;
+  for(const y of [70,100,130,160]){m+=`<line x1="162" x2="170" y1="${y}" y2="${y}" stroke="${L}" stroke-width="2"/><line x1="330" x2="338" y1="${y}" y2="${y}" stroke="${L}" stroke-width="2"/>`;}
+  m+=`<line x1="220" x2="280" y1="40" y2="40" stroke="#fff" stroke-width="3" opacity=".8"/>`;
+  m+=`<line x1="250" x2="250" y1="40" y2="45" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  m+=`<circle cx="250" cy="52.5" r="7.5" fill="none" stroke="#ff8a3d" stroke-width="2.5"/>`;
+  m+=`<rect x="0" y="0" width="500" height="420" fill="url(#fade)"/>`;
+  m+=`<rect x="1" y="1" width="498" height="418" fill="none" stroke="${L}" stroke-width="2"/>`;
+  m+=`<g id="trails"></g><g id="players"></g>`;
+  return m;
+}
+svg.innerHTML=courtMarkup();
+const gTrails=svg.querySelector('#trails'), gPlayers=svg.querySelector('#players');
+
+function samplePath(fn,uEnd,trimEnd){
+  const N=Math.max(4,Math.ceil(60*uEnd)); const pts=[];
+  for(let k=0;k<=N;k++) pts.push(fn(uEnd*k/N));
+  // cumulative length
+  const L=[0]; for(let k=1;k<pts.length;k++) L.push(L[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
+  const total=L[L.length-1]; const keep=total-trimEnd;
+  if(keep<4) return null;
+  const out=[]; for(let k=0;k<pts.length;k++){ if(L[k]<=keep) out.push({p:pts[k],s:L[k]}); else { const t=(keep-L[k-1])/(L[k]-L[k-1]); out.push({p:lerp(pts[k-1],pts[k],t),s:keep}); break; } }
+  return {pts:out,len:keep};
+}
+const d=pts=>'M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L');
+function zig(sp){
+  const out=[]; const amp=5, wl=12; const n=sp.pts.length;
+  // resample evenly
+  const step=3; let j=0; const P=sp.pts;
+  for(let s=0;s<=sp.len;s+=step){
+    while(j<n-2 && P[j+1].s<s) j++;
+    const a=P[j],b=P[j+1]||P[j]; const seg=(b.s-a.s)||1; const t=clamp((s-a.s)/seg);
+    const q=lerp(a.p,b.p,t); let dx=b.p[0]-a.p[0],dy=b.p[1]-a.p[1]; const l=Math.hypot(dx,dy)||1; dx/=l;dy/=l;
+    const phase=(s/wl)%1; const tri=phase<.5?(phase*4-1):(3-phase*4);
+    const taper=clamp((sp.len-s)/10)*clamp(s/6);
+    out.push([q[0]-dy*amp*tri*taper,q[1]+dx*amp*tri*taper]);
+  }
+  out.push(P[P.length-1].p);
+  return out;
+}
+
+function drawStep(play,i,prog,opacity,buf){
+  const st=play.steps[i];
+  for(const a of st.acts){
+    const l=local(a,prog); if(l<=0) continue;
+    const u=ease(l);
+    if(a.p){
+      const isScr=a.s==='scr';
+      const sp=samplePath(v=>bez(a,v),u,isScr?0:17);
+      if(sp){
+        if(a.s==='drib') buf.push(`<path d="${d(zig(sp))}" fill="none" stroke="${COLORS.drib}" stroke-width="2.4" stroke-linejoin="round" opacity="${opacity}" marker-end="url(#ar-drib)"/>`);
+        else if(a.s==='cut') buf.push(`<path d="${d(sp.pts.map(x=>x.p))}" fill="none" stroke="${COLORS.cut}" stroke-width="2.6" stroke-linecap="round" opacity="${opacity}" marker-end="url(#ar-cut)"/>`);
+        else buf.push(`<path d="${d(sp.pts.map(x=>x.p))}" fill="none" stroke="${COLORS.scr}" stroke-width="2.6" stroke-linecap="round" opacity="${opacity}"/>`);
+      }
+      if(isScr && l>=.999){
+        const ang=(a.bar!=null?a.bar:(()=>{const t=lerp(a.from,a.to,.99);const dx=a.to[0]-a.from[0],dy=a.to[1]-a.from[1];return Math.atan2(dy,dx)*180/Math.PI+90;})())*Math.PI/180;
+        const b=[Math.cos(ang),Math.sin(ang)]; let n=[-b[1],b[0]];
+        let sgn=a.bs; if(!sgn){const end=bez(a,1),pre=bez(a,.9);sgn=((end[0]-pre[0])*n[0]+(end[1]-pre[1])*n[1])>=0?1:-1;}
+        n=[n[0]*sgn,n[1]*sgn];
+        const c=[a.to[0]+n[0]*19,a.to[1]+n[1]*19];
+        buf.push(`<line x1="${c[0]-b[0]*14}" y1="${c[1]-b[1]*14}" x2="${c[0]+b[0]*14}" y2="${c[1]+b[1]*14}" stroke="${COLORS.scr}" stroke-width="4.5" stroke-linecap="round" opacity="${opacity}"/>`);
+      }
+    } else if(a.pass){
+      const[s0,e0]=a.at||[0,1];
+      const P0=posAt(play,i,a.pass[0],s0), P1=posAt(play,i,a.pass[1],e0);
+      const trim=l>=1?19:8; const fn=v=>lerp(P0,P1,v);
+      const sp=samplePath(fn,u,trim);
+      if(a.h){
+        const mid=lerp(P0,P1,.5); let dx=P1[0]-P0[0],dy=P1[1]-P0[1]; const len=Math.hypot(dx,dy)||1; dx/=len;dy/=len;
+        for(const o of [-3.5,3.5]){const c=[mid[0]+dx*o,mid[1]+dy*o];buf.push(`<line x1="${c[0]-dy*10}" y1="${c[1]+dx*10}" x2="${c[0]+dy*10}" y2="${c[1]-dx*10}" stroke="${COLORS.pass}" stroke-width="3" stroke-linecap="round" opacity="${opacity}"/>`);}
+      } else if(sp){
+        buf.push(`<path d="${d(sp.pts.map(x=>x.p))}" fill="none" stroke="${COLORS.pass}" stroke-width="2.6" stroke-dasharray="7 6" opacity="${opacity}" marker-end="url(#ar-pass)"/>`);
+      }
+    }
+  }
+}
+
+function stateAt(play,T){
+  let i=play.steps.length-1;
+  for(let k=0;k<play.steps.length;k++){ if(T<play.starts[k]+play.steps[k].dur+GAP){i=k;break;} }
+  const prog=clamp((T-play.starts[i])/play.steps[i].dur);
+  return {i,prog};
+}
+
+function render(play,T){
+  const {i,prog}=stateAt(play,T);
+  const buf=[];
+  for(let j=0;j<i;j++) drawStep(play,j,1,.26,buf);
+  drawStep(play,i,prog,1,buf);
+  gTrails.innerHTML=buf.join('');
+  // ball
+  let holder=play.snaps[i].ball, flight=null;
+  for(const a of play.steps[i].acts){ if(!a.pass) continue; const l=local(a,prog); const[s0,e0]=a.at||[0,1];
+    if(l<=0) holder=a.pass[0]; else if(l>=1) holder=a.pass[1];
+    else { holder=null; flight=lerp(posAt(play,i,a.pass[0],s0),posAt(play,i,a.pass[1],e0),ease(l)); } }
+  const pb=[];
+  for(const id of Object.keys(play.setup).sort()){
+    const p=posAt(play,i,id,prog); const has=id===holder;
+    pb.push(`<g transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})"><circle r="15.5" fill="#f7f9fd" stroke="${has?'#ff8a3d':'#0c1220'}" stroke-width="${has?4:2}"/><text y="5.5" text-anchor="middle" font-family="Barlow Condensed,Inter,sans-serif" font-weight="800" font-size="17" fill="#0c1220">${id}</text>${has?'<circle cx="13" cy="-13" r="6.5" fill="#ff8a3d" stroke="#0c1220" stroke-width="1.6"/>':''}</g>`);
+  }
+  if(flight) pb.push(`<circle cx="${flight[0]}" cy="${flight[1]}" r="6.5" fill="#ff8a3d" stroke="#0c1220" stroke-width="1.6"/>`);
+  gPlayers.innerHTML=pb.join('');
+  return {i,prog};
+}
+
+/* ---------- UI ---------- */
+const CATS=['All','Ball screens','Handoffs','Off-ball screens','Cuts'];
+const st={play:PLAYS[0],T:0,playing:true,speed:1,cat:'All',lastStep:-1,last:0};
+const $=id=>document.getElementById(id);
+
+function renderCats(){
+  $('cats').innerHTML=CATS.map(c=>`<button class="cat ${c===st.cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+}
+function renderList(){
+  const items=PLAYS.filter(p=>st.cat==='All'||p.cat===st.cat);
+  $('list').innerHTML=items.map(p=>`<button class="item ${p===st.play?'on':''}" data-id="${p.id}"><small>${p.cat}</small><b>${p.name}</b></button>`).join('');
+}
+function selectPlay(p,push=true){
+  st.play=p; st.T=0; st.playing=true; st.lastStep=-1;
+  $('kicker').textContent=p.cat; $('title').textContent=p.name; $('tagline').textContent=p.tag;
+  $('why').textContent=p.why; $('reads').innerHTML=p.reads.map(r=>`<li>${r}</li>`).join('');
+  $('steps').innerHTML=p.steps.map((s,k)=>`<li data-k="${k}"><span class="num">${k+1}</span><span>${s.text}</span></li>`).join('');
+  renderList(); updatePlay();
+  if(push){try{history.replaceState(null,'','#'+p.id);}catch(e){try{location.hash=p.id;}catch(_){}}}
+  const on=document.querySelector('.item.on'); if(on&&on.scrollIntoView&&window.innerWidth<900){on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+}
+function updatePlay(){$('play').innerHTML=st.playing?'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>Pause':'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2l11 6-11 6z"/></svg>Play';}
+
+function frame(now){
+  const dt=st.last?Math.min(64,now-st.last):0; st.last=now;
+  const p=st.play;
+  if(st.playing){ st.T+=dt*st.speed; if(st.T>=p.total) st.T=0; }
+  const {i,prog}=render(p,st.T);
+  if(i!==st.lastStep){
+    st.lastStep=i;
+    $('caption').innerHTML=`<span class="n">${i+1}/${p.steps.length}</span>${p.steps[i].text}`;
+    [...$('steps').children].forEach((li,k)=>{li.classList.toggle('on',k===i);li.classList.toggle('done',k<i);});
+  }
+  $('progbar').style.width=(100*clamp(st.T/(p.total-HOLD))).toFixed(1)+'%';
+  requestAnimationFrame(frame);
+}
+
+function goStep(k){const p=st.play;k=clamp(k,0,p.steps.length-1);st.T=p.starts[k]+1;st.lastStep=-1;}
+
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;st.cat=b.dataset.c;renderCats();renderList();});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;selectPlay(PLAYS.find(p=>p.id===b.dataset.id));});
+$('steps').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;goStep(+li.dataset.k);});
+$('play').onclick=()=>{st.playing=!st.playing;updatePlay();};
+$('restart').onclick=()=>{st.T=0;st.lastStep=-1;st.playing=true;updatePlay();};
+$('next').onclick=()=>{const {i}=stateAt(st.play,st.T);goStep(i+1>=st.play.steps.length?0:i+1);};
+$('prev').onclick=()=>{const p=st.play;const {i,prog}=stateAt(p,st.T);goStep(prog>.2?i:i-1);};
+const SPEEDS=[.5,1,1.5];
+$('speed').onclick=()=>{st.speed=SPEEDS[(SPEEDS.indexOf(st.speed)+1)%SPEEDS.length];$('speed').textContent=st.speed+'×';};
+document.addEventListener('keydown',e=>{
+  if(e.key===' '){e.preventDefault();$('play').click();}
+  else if(e.key==='ArrowRight'){$('next').click();}
+  else if(e.key==='ArrowLeft'){$('prev').click();}
+});
+
+$('legend').innerHTML=[
+  ['Cut',`<line x1="2" y1="8" x2="30" y2="8" stroke="${COLORS.cut}" stroke-width="2.4" marker-end="url(#lg-cut)"/>`],
+  ['Dribble',`<path d="M2,8 L6,4 L12,12 L18,4 L24,12 L28,8 L31,8" fill="none" stroke="${COLORS.drib}" stroke-width="2.2" marker-end="url(#lg-drib)"/>`],
+  ['Pass',`<line x1="2" y1="8" x2="30" y2="8" stroke="${COLORS.pass}" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#lg-pass)"/>`],
+  ['Screen',`<line x1="2" y1="8" x2="30" y2="8" stroke="${COLORS.scr}" stroke-width="2.4"/><line x1="31" y1="1" x2="31" y2="15" stroke="${COLORS.scr}" stroke-width="3.5" stroke-linecap="round"/>`],
+  ['Handoff',`<line x1="16" y1="1" x2="16" y2="15" stroke="${COLORS.pass}" stroke-width="2.6" stroke-linecap="round"/><line x1="22" y1="1" x2="22" y2="15" stroke="${COLORS.pass}" stroke-width="2.6" stroke-linecap="round"/>`]
+].map(([n,g])=>`<span><svg viewBox="0 0 38 16"><defs>${['cut','drib','pass'].map(k=>`<marker id="lg-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${COLORS[k]}"/></marker>`).join('')}</defs>${g}</svg>${n}</span>`).join('');
+
+function fromHash(){const h=(location.hash||'').slice(1);return PLAYS.find(p=>p.id===h);}
+window.addEventListener('hashchange',()=>{const p=fromHash();if(p&&p!==st.play)selectPlay(p,false);});
+renderCats(); selectPlay(fromHash()||PLAYS[0],false);
+requestAnimationFrame(frame);
+
+/* test hook */
+window.__snap=(id,T)=>{const p=PLAYS.find(x=>x.id===id);st.playing=false;selectPlay(p,false);st.playing=false;st.T=T;render(p,T);return p.starts.map((s,k)=>s+p.steps[k].dur);};
+</script>
+</body>
+</html>
