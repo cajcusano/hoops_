@@ -2,124 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hoops Actions">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14v36' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <title>Hoops Actions Playbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c1220; --panel:#131c2e; --panel2:#18233a; --line:#26324a; --ink:#eef2f8; --mute:#93a0b8;
-  --orange:#ff8a3d; --cut:#f4f6fb; --drib:#ffd25e; --pass:#ff8a3d; --scr:#4fd1e8;
-  --court:#1a2a47; --court2:#1f3254; --courtline:rgba(255,255,255,.42);
+  --ink:#0f172a; --ink2:#334155; --mute:#64748b; --faint:#94a3b8;
+  --glass:rgba(255,255,255,.58); --glass2:rgba(255,255,255,.78); --stroke:rgba(255,255,255,.75); --hair:rgba(15,23,42,.08);
+  --orange:#ff7a1a; --green:#0f9d58; --blue:#2563eb;
+  --court:#f6efe2; --court2:#efe3cd; --courtline:rgba(120,86,40,.42);
+  --shadow:0 1px 1px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.07);
+  --radius:20px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit}
-.app{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
-header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:30px;letter-spacing:.5px;margin:0;text-transform:uppercase}
-h1 span{color:var(--orange)}
-header p{margin:0;color:var(--mute);font-size:14px}
-.layout{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:900px){.layout{grid-template-columns:260px 1fr}}
+html{background:#eef2f8}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:
+   radial-gradient(900px 600px at 0% -10%,rgba(255,170,110,.35),transparent 60%),
+   radial-gradient(800px 600px at 100% 0%,rgba(120,170,255,.35),transparent 60%),
+   radial-gradient(900px 700px at 50% 110%,rgba(120,220,180,.25),transparent 60%),
+   linear-gradient(180deg,#f4f7fc,#eef2f8);
+  background-attachment:fixed}
+button,input{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.glass{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border:1px solid var(--stroke);box-shadow:var(--shadow)}
 
-/* list */
-.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
-.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cat{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
-.cat.on{background:var(--orange);border-color:var(--orange);color:#1b0f05}
-.list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.list::-webkit-scrollbar{display:none}
-@media(min-width:900px){.list{flex-direction:column;overflow:visible}}
-.item{flex:none;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 12px;cursor:pointer;min-width:130px}
-.item b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
-.item small{color:var(--mute);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
-.item.on{border-color:var(--orange);box-shadow:inset 3px 0 0 var(--orange)}
+.top{position:sticky;top:0;z-index:5;background:rgba(244,247,252,.68);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--hair)}
+.topin{max-width:1180px;margin:0 auto;padding:12px 16px 10px}
+.brand{display:flex;align-items:center;gap:12px;justify-content:space-between}
+h1{font-weight:800;font-size:24px;letter-spacing:-.5px;margin:0;white-space:nowrap}
+h1 span{background:linear-gradient(90deg,#ff7a1a,#ff4d6d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{flex:1;max-width:300px;background:rgba(118,118,128,.12);border:none;border-radius:12px;padding:9px 14px;font-size:15px;min-width:0;outline:none}
+.search:focus{background:rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.search::placeholder{color:var(--faint)}
+.tabs{display:flex;gap:2px;margin-top:12px;padding:3px;background:rgba(118,118,128,.12);border-radius:13px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:82px;background:none;border:none;border-radius:10px;padding:7px 8px;font-weight:600;font-size:14px;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.tab span{display:inline-block;margin-left:5px;font-size:11px;font-weight:700;color:var(--faint)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.06)}
+.tab.on span{color:var(--orange)}
+.tab.bos.on span{color:var(--green)}
 
-/* main */
-.main{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:14px}
-@media(min-width:1100px){.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
-.kicker{font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange)}
-h2{font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1;margin:4px 0 6px;text-transform:uppercase;letter-spacing:.4px}
-.tag{color:#c9d2e3;margin:0;font-size:15px;line-height:1.45}
-.courtwrap{position:relative;background:var(--court);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-svg.court{display:block;width:100%;height:auto;touch-action:manipulation}
-.caption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(8,13,25,.86);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 11px;font-size:13.5px;line-height:1.35;min-height:38px}
-.caption .n{display:inline-block;background:var(--orange);color:#1b0f05;font-weight:800;border-radius:6px;padding:0 6px;margin-right:6px;font-size:12px}
-.controls{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;height:40px;min-width:44px;padding:0 12px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn:hover{border-color:#3b4a69}
-.btn.primary{background:var(--orange);border-color:var(--orange);color:#1b0f05;min-width:92px}
-.btn svg{width:16px;height:16px}
+.stripwrap{max-width:1180px;margin:0 auto;padding:14px 16px 4px}
+.secdesc{font-size:13px;color:var(--mute);margin:0 0 10px;font-weight:500}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 10px}
+.strip::-webkit-scrollbar{display:none}
+.card{flex:none;scroll-snap-align:center;text-align:left;width:152px;border-radius:18px;padding:12px 14px;cursor:pointer;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--stroke);box-shadow:var(--shadow);transition:transform .15s,box-shadow .2s}
+.card:active{transform:scale(.97)}
+.card i{font-style:normal;font-size:11px;font-weight:700;color:var(--faint)}
+.card b{display:block;font-size:16px;line-height:1.2;font-weight:700;letter-spacing:-.2px;margin:4px 0 5px}
+.card small{color:var(--mute);font-size:12px;font-weight:500}
+.card.on{background:#fff;box-shadow:0 0 0 2px var(--orange),0 10px 24px rgba(255,122,26,.18)}
+.card.bos.on{box-shadow:0 0 0 2px var(--green),0 10px 24px rgba(15,157,88,.18)}
+.empty{color:var(--mute);font-size:14px;padding:10px 2px}
+
+.app{max-width:1180px;margin:0 auto;padding:6px 16px 48px}
+.main{display:grid;gap:16px}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.panel{border-radius:var(--radius);padding:18px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--stroke);box-shadow:var(--shadow)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--orange)}
+body.isbos .kicker{color:var(--green)}
+h2{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.1;margin:4px 0 6px}
+.tag{color:var(--ink2);margin:0 0 14px;font-size:15px;line-height:1.5}
+.courtwrap{position:relative;background:var(--court);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(120,86,40,.12),0 6px 18px rgba(120,86,40,.10)}
+svg.court{display:block;width:100%;height:auto;max-height:58vh;margin:0 auto}
+.caption{margin-top:10px;background:rgba(255,255,255,.75);border:1px solid var(--stroke);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4;min-height:42px;color:var(--ink2)}
+.caption .n{display:inline-block;background:var(--orange);color:#fff;font-weight:700;border-radius:7px;padding:1px 7px;margin-right:7px;font-size:12px}
+body.isbos .caption .n{background:var(--green)}
+.prog{height:4px;background:rgba(15,23,42,.08);border-radius:4px;margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a1a,#ff4d6d);border-radius:4px}
+body.isbos .prog i{background:linear-gradient(90deg,#0f9d58,#34c77b)}
+.controls{display:flex;align-items:center;gap:8px;margin-top:12px}
+.btn{background:rgba(255,255,255,.75);border:1px solid var(--stroke);box-shadow:0 1px 2px rgba(0,0,0,.05);border-radius:999px;height:42px;min-width:42px;padding:0 13px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);transition:transform .12s}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:linear-gradient(180deg,#ff8a33,#ff6a00);border:none;color:#fff;min-width:100px;box-shadow:0 6px 16px rgba(255,106,0,.28)}
+body.isbos .btn.primary{background:linear-gradient(180deg,#19b36a,#0f9d58);box-shadow:0 6px 16px rgba(15,157,88,.28)}
+.btn svg{width:15px;height:15px}
 .spacer{flex:1}
-.speed{font-size:13px}
-.prog{height:4px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--orange)}
-
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.steps li{display:flex;gap:10px;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14px;line-height:1.4;color:#c6cfdf;transition:border-color .2s,background .2s}
-.steps li .num{flex:none;width:22px;height:22px;border-radius:6px;background:#22304c;color:var(--mute);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.steps li.on{border-color:var(--orange);background:#22233a;color:var(--ink)}
-.steps li.on .num{background:var(--orange);color:#1b0f05}
-.steps li.done{color:#9aa6bc}
-h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.8px;font-size:18px;margin:16px 0 8px;color:#dfe5f0}
-h3:first-child{margin-top:0}
-.why{margin:0;color:#c6cfdf;font-size:14.5px;line-height:1.55}
-.reads{margin:0;padding-left:18px;color:#c6cfdf;font-size:14px;line-height:1.55}
-.reads li{margin-bottom:4px}
-.reads b{color:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--mute);margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--mute);margin-top:14px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend svg{width:38px;height:16px}
-.foot{color:var(--mute);font-size:12px;margin-top:14px;line-height:1.5}
+.legendnote{color:var(--mute);font-size:12.5px;margin:8px 0 0;line-height:1.5}
+.hint{color:var(--faint);font-size:12px;margin-top:8px}
+.playnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pn{background:rgba(255,255,255,.7);border:1px solid var(--stroke);border-radius:14px;padding:9px 13px;cursor:pointer;text-align:left;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pn:last-child{text-align:right}
+.pn small{display:block;color:var(--faint);font-size:11px;font-weight:600}
+.pn b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h3{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin:22px 0 10px;color:var(--mute)}
+h3:first-child{margin-top:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:11px;background:rgba(255,255,255,.6);border:1px solid var(--stroke);border-radius:14px;padding:10px 12px;cursor:pointer;font-size:14.5px;line-height:1.45;color:var(--ink2);transition:background .2s,box-shadow .2s}
+.steps li .num{flex:none;width:24px;height:24px;border-radius:999px;background:rgba(15,23,42,.06);color:var(--mute);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps li.on{background:#fff;color:var(--ink);box-shadow:0 0 0 2px rgba(255,122,26,.7),0 6px 16px rgba(255,122,26,.12)}
+.steps li.on .num{background:var(--orange);color:#fff}
+body.isbos .steps li.on{box-shadow:0 0 0 2px rgba(15,157,88,.7),0 6px 16px rgba(15,157,88,.12)}
+body.isbos .steps li.on .num{background:var(--green)}
+.steps li.done{color:var(--faint)}
+.why{margin:0;color:var(--ink2);font-size:15px;line-height:1.6}
+.reads{margin:0;padding-left:18px;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.reads li{margin-bottom:5px}
+.reads b{color:var(--ink)}
+.bosbox{background:linear-gradient(180deg,rgba(15,157,88,.10),rgba(15,157,88,.04));border:1px solid rgba(15,157,88,.22);border-radius:16px;padding:14px;margin-bottom:8px}
+.bosbox h3{margin-top:0;color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;background:rgba(255,255,255,.8);border:1px solid rgba(15,157,88,.2);border-radius:999px;padding:3px 11px 3px 4px;color:var(--ink2)}
+.chip b{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:1px 7px;margin-right:6px;font-size:11px}
+.seen{font-size:14px;color:var(--ink2);margin:12px 0 6px}
+.srcs{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55}
+
+button,.courtwrap,.card,.tab{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.courtwrap{touch-action:pan-y;cursor:pointer}
+.searchbtn{display:none;flex:none;width:38px;height:38px;border-radius:12px;border:none;background:rgba(118,118,128,.12);align-items:center;justify-content:center;cursor:pointer}
+.searchbtn svg{width:18px;height:18px;color:var(--ink2)}
+.flash{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(15,23,42,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s;pointer-events:none}
+.flash.show{opacity:1;transform:scale(1);transition:none}
+.flash svg{width:26px;height:26px;color:#fff}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(15,23,42,.78);color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots button{width:8px;height:8px;padding:0;border:none;border-radius:999px;background:rgba(15,23,42,.18);cursor:pointer;transition:width .25s,background .25s}
+.dots button.on{width:22px;background:var(--orange)}
+body.isbos .dots button.on{background:var(--green)}
+.dots button.done{background:rgba(15,23,42,.38)}
+.dtabs{display:none}
+.dock{display:none}
+@media (max-width:760px){
+  .topin{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}
+  h1{font-size:20px}
+  .search{display:none;max-width:none}
+  .searchbtn{display:flex}
+  body.searching .search{display:block}
+  body.searching h1{display:none}
+  .tabs{margin-top:8px}
+  .tab{min-width:0;padding:6px 4px;font-size:13.5px}
+  .tab span{margin-left:3px}
+  .stripwrap{padding:8px 0 0}
+  .secdesc{display:none}
+  .strip{gap:8px;padding:2px 12px 8px;scroll-padding:0 12px}
+  .card{width:126px;padding:9px 11px;border-radius:15px}
+  .card i{display:none}
+  .card b{font-size:14.5px;margin:0 0 3px}
+  .card small{font-size:11px}
+  .app{padding:2px 10px calc(104px + env(safe-area-inset-bottom))}
+  .main{gap:10px}
+  .panel{padding:12px;border-radius:18px}
+  .kicker{font-size:11px}
+  h2{font-size:23px;letter-spacing:-.5px;margin:2px 0 4px}
+  .tag{font-size:14px;line-height:1.45;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tag.open{display:block}
+  .courtwrap{margin:0 -4px;border-radius:14px}
+  .caption{font-size:14px;margin-top:8px}
+  .prog,.controls,.playnav,.hint{display:none}
+  .legend{gap:6px 12px;font-size:11.5px;margin-top:10px}
+  .legend svg{width:30px}
+  .legendnote{font-size:11.5px}
+  .dtabs{display:flex;gap:2px;padding:3px;background:rgba(118,118,128,.12);border-radius:12px;margin-bottom:12px}
+  .dtabs button{flex:1;border:none;background:none;border-radius:9px;padding:7px 4px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+  .dtabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.06)}
+  .details .pane{display:none}
+  .details[data-active="steps"] .pane[data-pane="steps"],.details[data-active="why"] .pane[data-pane="why"],.details[data-active="reads"] .pane[data-pane="reads"],.details[data-active="bos"] .pane[data-pane="bos"]{display:block}
+  .details .pane h3{display:none}
+  .bosbox h3{display:block}
+  .dock{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr 46px;align-items:center;gap:2px;position:fixed;z-index:10;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));height:66px;padding:0 8px;border-radius:24px;
+    background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(15,23,42,.16),0 1px 2px rgba(15,23,42,.06)}
+  .dock button{height:52px;border:none;background:none;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2);cursor:pointer}
+  .dock button:active{background:rgba(15,23,42,.06)}
+  .dock button svg{width:18px;height:18px}
+  .dock button small{font-size:10px;font-weight:600;color:var(--faint)}
+  .dock .big{width:54px;height:54px;margin:0 auto;border-radius:50%;background:linear-gradient(180deg,#ff8a33,#ff6a00);color:#fff;box-shadow:0 6px 16px rgba(255,106,0,.32)}
+  .dock .big svg{width:20px;height:20px}
+  body.isbos .dock .big{background:linear-gradient(180deg,#19b36a,#0f9d58);box-shadow:0 6px 16px rgba(15,157,88,.32)}
+  .dock .spd{font-size:13px;font-weight:700;color:var(--ink2)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .top{position:static}
+  .topin{padding-top:6px;padding-bottom:6px}
+  .tabs{margin-top:6px}
+  .secdesc,.card i,.tag,.hint{display:none}
+  .stripwrap{padding-top:6px}
+  .card{width:140px;padding:8px 11px}
+  .card b{font-size:14.5px;margin:0 0 2px}
+  .main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  svg.court{max-height:80vh}
+  h2{font-size:22px}
+}
 </style>
 </head>
 <body>
+<div class="top"><div class="topin">
+  <div class="brand"><h1>Hoops <span>Actions</span></h1><input class="search" id="search" type="search" placeholder="Search actions…" aria-label="Search actions"><button class="searchbtn" id="searchbtn" aria-label="Search"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <nav class="tabs" id="tabs"></nav>
+</div></div>
+<div class="stripwrap"><p class="secdesc" id="secdesc"></p><div class="strip" id="strip"></div></div>
 <div class="app">
-  <header>
-    <h1>Hoops <span>Actions</span></h1>
-    <p>Animated breakdowns of the screens, cuts and sets used at the highest levels.</p>
-  </header>
-  <div class="layout">
-    <aside class="side">
-      <div class="cats" id="cats"></div>
-      <div class="list" id="list"></div>
-    </aside>
-    <main class="main">
-      <section>
-        <div class="kicker" id="kicker"></div>
-        <h2 id="title"></h2>
-        <p class="tag" id="tagline"></p>
-        <div style="height:12px"></div>
-        <div class="courtwrap">
-          <svg class="court" id="court" viewBox="0 0 500 420" aria-label="Animated court diagram"></svg>
-          <div class="caption" id="caption"></div>
-        </div>
-        <div class="prog"><i id="progbar"></i></div>
-        <div class="controls">
-          <button class="btn" id="prev" title="Previous step (←)"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
-          <button class="btn primary" id="play" title="Play / pause (space)"></button>
-          <button class="btn" id="next" title="Next step (→)"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button>
-          <button class="btn" id="restart" title="Restart"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 8a5 5 0 1 0 1.6-3.7"/><path fill="currentColor" d="M2 1v5h5z"/></svg></button>
-          <div class="spacer"></div>
-          <button class="btn speed" id="speed" title="Playback speed">1×</button>
-        </div>
-        <div class="legend" id="legend"></div>
-      </section>
-      <section>
-        <h3>Step by step</h3>
-        <ol class="steps" id="steps"></ol>
-        <h3>Why it works</h3>
-        <p class="why" id="why"></p>
-        <h3>Reads &amp; counters</h3>
-        <ul class="reads" id="reads"></ul>
-        <p class="foot">Diagrams show the offense only. 1 = point guard, 2 = shooting guard, 3 = small forward, 4 = power forward, 5 = center. The orange ring marks who has the ball.</p>
-      </section>
-    </main>
+  <div class="main">
+    <section class="panel">
+      <div class="kicker" id="kicker"></div>
+      <h2 id="title"></h2>
+      <p class="tag" id="tagline"></p>
+      <div class="courtwrap" id="courtwrap">
+        <svg class="court" id="court" viewBox="0 0 500 420" aria-label="Animated court diagram. Tap to play or pause."></svg>
+        <div class="flash" id="flash"></div>
+        <div class="toast" id="toast" hidden>Swipe the court to change plays · Tap to pause</div>
+      </div>
+      <div class="caption" id="caption"></div>
+      <div class="dots" id="dots"></div>
+      <div class="prog"><i id="progbar"></i></div>
+      <div class="controls">
+        <button class="btn" id="prev" title="Previous step (←)"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+        <button class="btn primary" id="play" title="Play / pause (space)"></button>
+        <button class="btn" id="next" title="Next step (→)"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button>
+        <button class="btn" id="restart" title="Restart"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 8a5 5 0 1 0 1.6-3.7"/><path fill="currentColor" d="M2 1v5h5z"/></svg></button>
+        <div class="spacer"></div>
+        <button class="btn" id="speed" title="Playback speed">1×</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <p class="legendnote" id="legendnote"></p>
+      <div class="playnav"><button class="pn" id="prevplay"></button><button class="pn" id="nextplay"></button></div>
+      <div class="hint">Tip: swipe the court left or right to move between plays.</div>
+    </section>
+    <section class="panel details" id="details" data-active="steps">
+      <nav class="dtabs" id="dtabs">
+        <button data-pane="steps" class="on">Steps</button><button data-pane="why">Why</button><button data-pane="reads">Reads</button><button data-pane="bos" id="dtab-bos">Celtics</button>
+      </nav>
+      <div class="pane" data-pane="bos">
+      <div class="bosbox" id="bosbox" hidden>
+        <h3>Celtics personnel</h3>
+        <div class="chips" id="roster"></div>
+        <p class="seen"><b>Seen:</b> <span id="seen"></span></p>
+        <ul class="srcs" id="srcs"></ul>
+      </div>
+      </div>
+      <div class="pane" data-pane="steps"><h3>Step by step</h3>
+      <ol class="steps" id="steps"></ol></div>
+      <div class="pane" data-pane="why"><h3>Why it works</h3>
+      <p class="why" id="why"></p></div>
+      <div class="pane" data-pane="reads"><h3>Reads &amp; counters</h3>
+      <ul class="reads" id="reads"></ul></div>
+    </section>
   </div>
 </div>
-
+<nav class="dock" id="dock" aria-label="Playback controls">
+  <button id="d-prevplay" aria-label="Previous play"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Play</small></button>
+  <button id="d-prev" aria-label="Previous step"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h2v12H3zM14 2v12L6 8z"/></svg><small>Step</small></button>
+  <button id="d-play" class="big" aria-label="Play or pause"></button>
+  <button id="d-next" aria-label="Next step"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg><small>Step</small></button>
+  <button id="d-nextplay" aria-label="Next play"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Play</small></button>
+  <button id="d-speed" aria-label="Playback speed" class="spd">1×</button>
+</nav>
 <script>
 /* ---------- Court spots (basket at top, half-court toward bottom) ---------- */
 const S = {
@@ -469,6 +608,250 @@ const PLAYS = [
 }
 ];
 
+/* ---------- New generic actions & sets ---------- */
+PLAYS.push(
+{
+  id:'slip-screen', name:'Slip Screen', cat:'Ball screens',
+  tag:'The screener runs up as if he\'s going to set a ball screen, then "slips" to the rim before making contact.',
+  setup:{1:S.TOP,2:S.LW,3:S.RC,4:S.LC,5:S.RE}, ball:'1',
+  steps:[
+    {text:'5 sprints up to set a ball screen for 1.', acts:[{p:'5',to:[286,296],s:'cut'}]},
+    {text:'Both defenders jump out to stop 1. Before contact, 5 slips behind them and dives to the rim.', dur:1700, acts:[
+      {p:'5',to:[262,78],via:[312,190],s:'cut'},
+      {p:'1',to:[262,345],s:'drib',at:[0,.5]}]},
+    {text:'1 hits 5 behind the defense for the layup.', acts:[{pass:['1','5']}]}
+  ],
+  why:'Defenses that blitz, hedge or switch commit two defenders to the ball before the screen even happens. Slipping early punishes that: the screener\'s man has already stepped up, so nobody is between the screener and the rim.',
+  reads:[
+    '<b>Defense blitzes or hedges early:</b> slip to the rim.',
+    '<b>Defense plays it straight:</b> set the screen as normal.',
+    'Small guards make great slippers because their defenders are the ones looking to switch.'
+  ]
+},
+{
+  id:'varejao-screen', name:'Varejao Screen', cat:'Ball screens',
+  tag:'The screener sprints to one side of the ball handler, then flips the screen angle to the other side at the last second.',
+  setup:{1:S.TOP,2:S.LW,3:S.RC,4:S.LC,5:S.RE}, ball:'1',
+  steps:[
+    {text:'5 sprints up and sets the screen on 1\'s right side. The defense loads up to stop 1 going right.', acts:[{p:'5',to:[286,310],s:'scr',bar:70,bs:1}]},
+    {text:'At the last second, 5 flips around and re-screens on 1\'s left side.', acts:[{p:'5',to:[214,310],via:[250,285],s:'scr',bar:110,bs:-1}]},
+    {text:'1 attacks left into the open side. 5 rolls to the rim.', dur:1900, acts:[
+      {p:'1',to:[105,252],via:[170,352],s:'drib'},
+      {p:'5',to:[235,80],via:[200,200],s:'cut',at:[.25,1]}]},
+    {text:'1 finds 5 on the roll.', acts:[{pass:['1','5']}]}
+  ],
+  why:'Hedging defenders commit to the first screen angle. When the screen flips, the defense is set up for the wrong side and the ball handler gets a clean lane.',
+  reads:[
+    '<b>Defense hedges hard to the first side:</b> flip and attack the other way.',
+    '<b>Defense switches:</b> the roller seals the smaller defender.',
+    'Named after Anderson Varejão, who was known for this move.'
+  ]
+},
+{
+  id:'get-action', name:'Get Action', cat:'Handoffs',
+  tag:'Pass and follow: the passer chases his pass to get the ball right back on a handoff.',
+  setup:{1:S.TOP,2:S.RW,3:S.LC,4:S.LW,5:S.RC}, ball:'1',
+  steps:[
+    {text:'1 passes to 2 on the wing.', acts:[{pass:['1','2']}]},
+    {text:'1 follows his pass ("get"), and 2 hands it right back.', dur:1600, acts:[
+      {p:'1',to:[385,272],via:[330,330],s:'cut',at:[0,.6]},
+      {pass:['2','1'],h:true,at:[.6,.9]}]},
+    {text:'1 turns the corner off 2\'s body and attacks downhill.', dur:1700, acts:[
+      {p:'1',to:[280,95],via:[320,190],s:'drib'},
+      {p:'2',to:[430,240],s:'cut',at:[.3,1]}]}
+  ],
+  why:'The ball handler gets the ball back already moving, and 2 doubles as a screen in the handoff. It\'s a quick way to put a defense in motion before it\'s set.',
+  reads:[
+    '<b>Defender chases over the handoff:</b> drive downhill.',
+    '<b>Defender cheats under:</b> pull-up three.',
+    '<b>Defender jumps the handoff:</b> 2 fakes the handoff and drives himself.'
+  ]
+},
+{
+  id:'double-drag', name:'Double Drag', cat:'Transition',
+  tag:'In early offense, two trailing bigs set back-to-back screens for the ball handler before the defense is set.',
+  setup:{1:[392,412],2:S.LC,3:S.RC,4:[350,420],5:[300,420]}, ball:'1',
+  steps:[
+    {text:'1 pushes the ball up the right side. 4 and 5 sprint in and line up as staggered drag screens.', dur:1700, acts:[
+      {p:'1',to:[385,352],s:'drib'},
+      {p:'4',to:[334,330],s:'scr',bar:90,bs:-1},
+      {p:'5',to:[276,326],s:'scr',bar:90,bs:-1}]},
+    {text:'1 comes off both screens toward the middle. 4 pops behind the arc and 5 rolls to the rim.', dur:2000, acts:[
+      {p:'1',to:[140,300],via:[300,378],s:'drib'},
+      {p:'4',to:[425,262],via:[375,300],s:'cut',at:[.2,1]},
+      {p:'5',to:[255,82],via:[285,200],s:'cut',at:[.4,1]}]},
+    {text:'1 hits the roller, or kicks back to 4 popping.', acts:[{pass:['1','5']}]}
+  ],
+  why:'In transition the defense is still matching up. Two screens in a row make the ball handler\'s defender fight through traffic, and two screeners going two different ways (pop and roll) give the help defense too much to cover.',
+  reads:[
+    '<b>Big defender drops:</b> pull-up or pocket to the roller.',
+    '<b>Help comes from the popper\'s man:</b> kick to the popper.',
+    '<b>Switches:</b> attack whoever ends up on the ball.'
+  ]
+}
+);
+
+/* ---------- Boston Celtics 2026-27 (from this season's film breakdowns) ---------- */
+const BOS = {
+  JT:'Jayson Tatum', DW:'Derrick White', PP:'Payton Pritchard', PG:'Paul George', SH:'Sam Hauser',
+  NQ:'Neemias Queta', MR:'Mitchell Robinson', LG:'Luka Garza', JW:'Jordan Walsh', HG:'Hugo González', BS:'Baylor Scheierman'
+};
+const SRC_PHI={t:'SI Celtics Film Room: how Tatum and Pritchard broke the Sixers (Nov. 11, 2026)',u:'https://www.si.com/nba/celtics/onsi/celtics-film-room-how-jayson-tatum-and-payton-pritchard-broke-the-sixers-01m75tbjgjsj'};
+const SRC_CHA={t:'Boston Sports Journal: game tape of the Celtics\' process in the Hornets blowout (Nov. 7, 2026)',u:'https://www.bostonsportsjournal.com/2026/11/07/clinical-offense-game-tape-of-celtics-process-in-hornets-blowout'};
+PLAYS.push(
+{
+  id:'bos-pp-double', name:'Pritchard Double Screen', team:'BOS', cat:'Celtics · Ball screen',
+  tag:'Pritchard comes off back-to-back ball screens from Tatum and Robinson. Against drop coverage, both bigs sink and leave him open for three.',
+  seen:'Nov. 10, 2026 at Philadelphia (3:43, 3rd quarter).',
+  src:[SRC_PHI],
+  setup:{PP:[392,398],JT:[318,258],MR:[248,250],SH:S.LC,PG:S.RC}, ball:'PP',
+  steps:[
+    {text:'Tatum and Robinson come up and line up as two ball screens for Pritchard.', dur:1700, acts:[
+      {p:'PP',to:[380,372],s:'drib'},
+      {p:'JT',to:[318,350],s:'scr',bar:90,bs:-1},
+      {p:'MR',to:[258,345],s:'scr',bar:90,bs:-1,at:[.15,1]}]},
+    {text:'Pritchard comes off both screens going left. Philly is in drop, and both defenders sink to deal with Robinson diving.', dur:2000, acts:[
+      {p:'PP',to:[185,345],via:[300,402],s:'drib'},
+      {p:'MR',to:[255,140],via:[250,250],s:'cut',at:[.35,1]},
+      {p:'JT',to:[392,292],via:[350,330],s:'cut',at:[.35,1]}]},
+    {text:'Nobody steps up. Pritchard rises for a wide-open three.', dur:1100, acts:[{shot:'PP'}]}
+  ],
+  why:'Drop coverage is built to give up mid-range jumpers, not threes. Two screens in a row make Pritchard\'s man trail, and the roll by Robinson pulls the big back toward the rim, so nobody can contest above the arc.',
+  reads:[
+    '<b>Drop:</b> Pritchard pulls up from three behind the screens.',
+    '<b>Big steps up to the shooter:</b> pocket pass to Robinson rolling.',
+    '<b>Switch on Tatum\'s screen:</b> Tatum gets a guard on him, and the next action hunts that switch.'
+  ]
+},
+{
+  id:'bos-pass-screen-dho', name:'Pass → Screen → Handoff', team:'BOS', cat:'Celtics · Handoff',
+  tag:'Pritchard gives it to Robinson, uses a Tatum screen to shake his man, and gets it right back on a handoff with shooters spaced in both corners.',
+  seen:'Nov. 10, 2026 at Philadelphia (3:02, 3rd quarter).',
+  src:[SRC_PHI],
+  setup:{PP:[178,345],MR:[322,305],JT:[85,245],SH:S.LC,PG:S.RC}, ball:'PP',
+  steps:[
+    {text:'Pritchard passes up to Robinson at the top-right slot.', acts:[{pass:['PP','MR']}]},
+    {text:'Tatum comes up and screens Pritchard\'s defender, knocking him off his line. Pritchard curls toward Robinson for a handoff.', dur:2100, acts:[
+      {p:'JT',to:[214,318],s:'scr',bar:90,bs:1,at:[0,.4]},
+      {p:'PP',to:[288,352],via:[212,385],s:'cut',at:[.35,.95]},
+      {p:'MR',to:[322,328],s:'drib',at:[.3,.75]},
+      {pass:['MR','PP'],h:true,at:[.88,1]}]},
+    {text:'Robinson rolls hard, and with shooters in both corners the dropping big has to stay home on the roll.', dur:1500, acts:[
+      {p:'MR',to:[262,92],via:[310,210],s:'cut'},
+      {p:'JT',to:[150,320],s:'cut',at:[.2,1]}]},
+    {text:'Pritchard is wide open for three.', dur:1100, acts:[{shot:'PP'}]}
+  ],
+  why:'It looks a lot like the double screen from a minute earlier but finishes as a handoff. The Tatum screen knocks Pritchard\'s man off his path, and Robinson\'s roll pins the drop big in the lane, so Pritchard catches with nobody near him.',
+  reads:[
+    '<b>Defense switches Tatum\'s screen:</b> keep flowing into the handoff; the switch already put a defender behind the play.',
+    '<b>Big steps up on the handoff:</b> Robinson rolls behind him for a lob.',
+    '<b>Corner defender helps:</b> kick to Hauser or George.'
+  ]
+},
+{
+  id:'bos-screen-chain', name:'Switch → Re-Screen', team:'BOS', cat:'Celtics · Mismatch',
+  tag:'Tatum screens to force a switch onto a small guard, then Robinson screens that guard before he can switch back, which gives Tatum a lane.',
+  seen:'Nov. 6, 2026 at Charlotte.',
+  src:[SRC_CHA],
+  setup:{PP:[250,350],JT:[330,250],MR:S.RB,PG:S.LW,DW:S.LC}, ball:'PP',
+  steps:[
+    {text:'Tatum screens for Pritchard. Charlotte switches, which leaves a small rookie guard on Tatum.', acts:[{p:'JT',to:[284,322],s:'scr',bar:70,bs:1}]},
+    {text:'Pritchard attacks right, and Tatum steps back to the top of the key.', dur:1700, acts:[
+      {p:'PP',to:[392,272],via:[330,358],s:'drib'},
+      {p:'JT',to:[228,352],via:[255,350],s:'cut',at:[.3,1]}]},
+    {text:'Pritchard swings it to Tatum.', acts:[{pass:['PP','JT']}]},
+    {text:'Before the small guard can switch back off Tatum, Robinson screens him. Charlotte won\'t switch its big onto Tatum.', acts:[{p:'MR',to:[270,328],via:[330,200],s:'scr',bar:70,bs:1}]},
+    {text:'Tatum gets downhill. The little guard is a step late and too small to stop him.', dur:1800, acts:[{p:'JT',to:[262,98],via:[[300,388],[318,215]],s:'drib'}]}
+  ],
+  why:'One switch creates the mismatch, and the second screen protects it. The defense can\'t switch back without putting its big on Tatum or its guard on Robinson, so the small defender is left behind the play.',
+  reads:[
+    '<b>Small guard gets screened:</b> Tatum drives.',
+    '<b>Big switches onto Tatum:</b> Robinson has a guard on him at the rim.',
+    'Boston started this possession in the backcourt: Hauser screened twice to pull a veteran defender off Pritchard and leave the rookie on him.'
+  ]
+},
+{
+  id:'bos-force-switch', name:'Force the Big Switch', team:'BOS', cat:'Celtics · Mismatch',
+  tag:'Garza screens for Tatum to force the opponent\'s center onto him. When the double comes, Boston moves the ball until Tatum gets the big back one-on-one.',
+  seen:'Nov. 6, 2026 at Charlotte.',
+  src:[SRC_CHA],
+  setup:{JT:[345,325],LG:S.RE,DW:S.LW,HG:S.LC,SH:S.RC}, ball:'JT',
+  steps:[
+    {text:'Garza sets a ball screen for Tatum. Tatum\'s defender fights over it, but Garza forces the switch Charlotte didn\'t want: their center is now on Tatum.', acts:[{p:'LG',to:[306,300],s:'scr',bar:110,bs:-1}]},
+    {text:'Charlotte sends a second defender to double Tatum. White flashes to the middle of the floor as the outlet.', dur:1800, acts:[
+      {p:'JT',to:[300,350],via:[340,360],s:'drib'},
+      {p:'DW',to:[232,248],via:[140,240],s:'cut',at:[.2,1]},
+      {p:'LG',to:[300,120],via:[320,220],s:'cut',at:[.3,1]}]},
+    {text:'Tatum beats the double with a pass to White.', acts:[{pass:['JT','DW']}]},
+    {text:'The defense scrambles back to recover, but their center is still stuck on Tatum. The ball goes back to him.', acts:[
+      {p:'JT',to:[330,335],s:'cut',at:[0,.5]},
+      {pass:['DW','JT'],at:[.45,1]}]},
+    {text:'The center can\'t keep up, so Tatum steps back for the jumper.', dur:1300, acts:[
+      {p:'JT',to:[358,355],s:'drib',at:[0,.5]},
+      {shot:'JT',at:[.5,1]}]}
+  ],
+  why:'Boston picks the matchup it wants (Tatum vs. a slow big) and uses a big\'s screen to force it. A double team costs the defense its shape, and the quick pass to the middle forces a scramble that often leaves the mismatch in place.',
+  reads:[
+    '<b>Switch:</b> Tatum attacks the big off the dribble.',
+    '<b>Double team:</b> hit the outlet in the middle (White), then attack 4-on-3.',
+    '<b>Defense recovers to the mismatch:</b> get it back to Tatum and go again.'
+  ]
+},
+{
+  id:'bos-wing-backscreen', name:'Handoff → Back Screen', team:'BOS', cat:'Celtics · Off-ball',
+  tag:'Instead of putting Tatum on the ball, Boston uses a handoff and a Tatum back screen to get him a small defender off the ball.',
+  seen:'Nov. 6, 2026 at Charlotte.',
+  src:[SRC_CHA],
+  setup:{DW:S.RS,PG:S.RC,JW:[388,148],JT:S.RE,SH:S.LW}, ball:'DW',
+  steps:[
+    {text:'Walsh screens for George, who comes up from the corner to the wing.', dur:1700, acts:[
+      {p:'JW',to:[425,118],s:'scr',bar:-30,bs:-1,at:[0,.4]},
+      {p:'PG',to:[428,252],via:[472,150],s:'cut',at:[.3,1]}]},
+    {text:'White dribbles at George and hands it off. Walsh drifts to the corner, dragging Charlotte\'s center with him.', dur:1800, acts:[
+      {p:'DW',to:[385,292],s:'drib',at:[0,.5]},
+      {pass:['DW','PG'],h:true,at:[.5,.7]},
+      {p:'JW',to:[455,38],s:'cut',at:[.3,1]}]},
+    {text:'Tatum points across and calls for the ball to go to Walsh in the corner.', acts:[{pass:['PG','JW']}]},
+    {text:'Tatum back-screens for White, who cuts to the rim. With the center out in the corner, Tatum\'s defender has to switch onto White.', dur:2000, acts:[
+      {p:'JT',to:[345,228],s:'scr',bar:0,bs:1,at:[0,.4]},
+      {p:'DW',to:[262,84],via:[[330,300],[290,200]],s:'cut',at:[.3,1]}]},
+    {text:'That leaves a small guard on Tatum. Walsh looks to hit him on the seal.', acts:[{pass:['JW','JT']}]}
+  ],
+  why:'Pulling the center out to the corner removes the one defender big enough to guard Tatum. The back screen then forces a switch that leaves a guard on Tatum away from the ball.',
+  reads:[
+    '<b>Switch on the back screen:</b> Tatum seals the small guard. (In the game the pass didn\'t connect, and Boston got Walsh an open corner three instead.)',
+    '<b>No switch:</b> White is open cutting to the rim.',
+    '<b>Center stays in the lane:</b> Walsh is open in the corner.'
+  ]
+},
+{
+  id:'bos-double-high-slip', name:'Double High → Queta Slip', team:'BOS', cat:'Celtics · Ball screen',
+  tag:'Tatum and Queta set up high for Pritchard. Tatum\'s man stays home, so Queta slips, and two quick passes pull all five defenders below the free-throw line.',
+  seen:'Nov. 10, 2026 at Philadelphia (1:31, 3rd quarter).',
+  src:[SRC_PHI],
+  setup:{PP:[250,404],JT:[205,245],NQ:[300,245],SH:S.LC,PG:S.RC}, ball:'PP',
+  steps:[
+    {text:'Tatum and Queta come all the way up toward the logo to screen for Pritchard.', dur:1600, acts:[
+      {p:'JT',to:[286,375],s:'scr',bar:70,bs:1},
+      {p:'NQ',to:[322,330],s:'scr',bar:70,bs:1,at:[.2,1]}]},
+    {text:'Tatum\'s defender sticks with him, so Queta slips toward the rim as Pritchard drives.', dur:1800, acts:[
+      {p:'PP',to:[352,310],via:[330,412],s:'drib'},
+      {p:'NQ',to:[278,150],via:[300,230],s:'cut',at:[.1,1]},
+      {p:'JT',to:[238,352],via:[255,380],s:'cut',at:[.3,1]}]},
+    {text:'Pritchard draws the defense and hits Queta in the lane.', acts:[{pass:['PP','NQ']}]},
+    {text:'Queta swings it to Hauser. Now all five defenders are below the free-throw line.', acts:[{pass:['NQ','SH']}]},
+    {text:'Hauser finds Tatum, all alone at the top of the key.', acts:[{pass:['SH','JT']}]},
+    {text:'Tatum gets an uncontested look.', dur:1100, acts:[{shot:'JT'}]}
+  ],
+  why:'Two screeners force two defenders to make decisions at once. When Tatum\'s man refuses to leave him, the slip opens the middle, and every pass after that pulls the defense lower until the best shooter is alone.',
+  reads:[
+    '<b>Tatum\'s man stays home:</b> Queta slips.',
+    '<b>Tatum\'s man helps on Pritchard:</b> Tatum pops for three.',
+    '<b>Defense collapses on the slip:</b> spray it to the corners, then back to the top.'
+  ]
+}
+);
+
 /* ---------- Geometry helpers ---------- */
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -490,7 +873,7 @@ function prepare(play){
     st.dur=st.dur||1500;
     play.snaps.push({pos:JSON.parse(JSON.stringify(pos)),ball});
     st.acts.forEach(a=>{ if(a.p){a.from=pos[a.p].slice();} });
-    st.acts.forEach(a=>{ if(a.p) pos[a.p]=a.to.slice(); if(a.pass) ball=a.pass[1]; });
+    st.acts.forEach(a=>{ if(a.p) pos[a.p]=a.to.slice(); if(a.pass) ball=a.pass[1]; if(a.shot) ball=null; });
     play.starts.push(t); t+=st.dur+GAP;
   });
   play.total=t-GAP+HOLD;
@@ -506,12 +889,12 @@ function posAt(play,i,p,prog){
 /* ---------- SVG ---------- */
 const NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('court');
-const COLORS={cut:'#f4f6fb',drib:'#ffd25e',pass:'#ff8a3d',scr:'#4fd1e8'};
+const COLORS={cut:'#1e293b',drib:'#d97706',pass:'#f2541b',scr:'#0891b2'};
 function courtMarkup(){
   const L='var(--courtline)';
   let m=`<defs>`;
   for(const k of ['cut','drib','pass']) m+=`<marker id="ar-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${COLORS[k]}"/></marker>`;
-  m+=`<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".75" stop-color="#1a2a47" stop-opacity="0"/><stop offset="1" stop-color="#1a2a47" stop-opacity=".9"/></linearGradient></defs>`;
+  m+=`<filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000" flood-opacity=".22"/></filter><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#f6efe2" stop-opacity="0"/><stop offset="1" stop-color="#f6efe2" stop-opacity=".95"/></linearGradient></defs>`;
   m+=`<rect x="0" y="0" width="500" height="420" fill="var(--court)"/>`;
   m+=`<rect x="170" y="0" width="160" height="190" fill="var(--court2)" stroke="${L}" stroke-width="2"/>`;
   m+=`<path d="M190,190 A60,60 0 0 0 310,190" fill="none" stroke="${L}" stroke-width="2"/>`;
@@ -519,8 +902,8 @@ function courtMarkup(){
   m+=`<path d="M30,0 L30,142 A237.5,237.5 0 0 0 470,142 L470,0" fill="none" stroke="${L}" stroke-width="2"/>`;
   m+=`<path d="M210,52.5 A40,40 0 0 0 290,52.5" fill="none" stroke="${L}" stroke-width="1.5"/>`;
   for(const y of [70,100,130,160]){m+=`<line x1="162" x2="170" y1="${y}" y2="${y}" stroke="${L}" stroke-width="2"/><line x1="330" x2="338" y1="${y}" y2="${y}" stroke="${L}" stroke-width="2"/>`;}
-  m+=`<line x1="220" x2="280" y1="40" y2="40" stroke="#fff" stroke-width="3" opacity=".8"/>`;
-  m+=`<line x1="250" x2="250" y1="40" y2="45" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  m+=`<line x1="220" x2="280" y1="40" y2="40" stroke="#475569" stroke-width="3" opacity=".8"/>`;
+  m+=`<line x1="250" x2="250" y1="40" y2="45" stroke="#475569" stroke-width="2" opacity=".8"/>`;
   m+=`<circle cx="250" cy="52.5" r="7.5" fill="none" stroke="#ff8a3d" stroke-width="2.5"/>`;
   m+=`<rect x="0" y="0" width="500" height="420" fill="url(#fade)"/>`;
   m+=`<rect x="1" y="1" width="498" height="418" fill="none" stroke="${L}" stroke-width="2"/>`;
@@ -578,6 +961,10 @@ function drawStep(play,i,prog,opacity,buf){
         const c=[a.to[0]+n[0]*19,a.to[1]+n[1]*19];
         buf.push(`<line x1="${c[0]-b[0]*14}" y1="${c[1]-b[1]*14}" x2="${c[0]+b[0]*14}" y2="${c[1]+b[1]*14}" stroke="${COLORS.scr}" stroke-width="4.5" stroke-linecap="round" opacity="${opacity}"/>`);
       }
+    } else if(a.shot){
+      const[s0]=a.at||[0,1]; const P0=posAt(play,i,a.shot,s0), P1=[250,58];
+      const sp=samplePath(v=>lerp(P0,P1,v),u,l>=1?10:8);
+      if(sp) buf.push(`<path d="${d(sp.pts.map(x=>x.p))}" fill="none" stroke="${COLORS.pass}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.1 7" opacity="${opacity}" marker-end="url(#ar-pass)"/>`);
     } else if(a.pass){
       const[s0,e0]=a.at||[0,1];
       const P0=posAt(play,i,a.pass[0],s0), P1=posAt(play,i,a.pass[1],e0);
@@ -603,93 +990,166 @@ function stateAt(play,T){
 function render(play,T){
   const {i,prog}=stateAt(play,T);
   const buf=[];
-  for(let j=0;j<i;j++) drawStep(play,j,1,.26,buf);
+  for(let j=0;j<i;j++) drawStep(play,j,1,.22,buf);
   drawStep(play,i,prog,1,buf);
   gTrails.innerHTML=buf.join('');
   // ball
   let holder=play.snaps[i].ball, flight=null;
-  for(const a of play.steps[i].acts){ if(!a.pass) continue; const l=local(a,prog); const[s0,e0]=a.at||[0,1];
+  for(const a of play.steps[i].acts){ if(a.shot){const l=local(a,prog);const[s0]=a.at||[0,1];if(l<=0)holder=a.shot;else{holder=null;flight=lerp(posAt(play,i,a.shot,s0),[250,58],ease(l));}continue;} if(!a.pass) continue; const l=local(a,prog); const[s0,e0]=a.at||[0,1];
     if(l<=0) holder=a.pass[0]; else if(l>=1) holder=a.pass[1];
     else { holder=null; flight=lerp(posAt(play,i,a.pass[0],s0),posAt(play,i,a.pass[1],e0),ease(l)); } }
   const pb=[];
-  for(const id of Object.keys(play.setup).sort()){
+  for(const id of Object.keys(play.setup)){
     const p=posAt(play,i,id,prog); const has=id===holder;
-    pb.push(`<g transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})"><circle r="15.5" fill="#f7f9fd" stroke="${has?'#ff8a3d':'#0c1220'}" stroke-width="${has?4:2}"/><text y="5.5" text-anchor="middle" font-family="Barlow Condensed,Inter,sans-serif" font-weight="800" font-size="17" fill="#0c1220">${id}</text>${has?'<circle cx="13" cy="-13" r="6.5" fill="#ff8a3d" stroke="#0c1220" stroke-width="1.6"/>':''}</g>`);
+    const bos=!!play.team, two=id.length>1;
+    pb.push(`<g transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})"><circle r="${two?17:15.5}" fill="${bos?'#0f9d58':'#ffffff'}" stroke="${has?'#ff7a1a':(bos?'#ffffff':'#1e293b')}" filter="url(#sh)" stroke-width="${has?4:2}"/><text y="${two?5:5.5}" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif" font-weight="800" font-size="${two?12.5:15}" fill="${bos?'#fff':'#0f172a'}">${id}</text>${has?'<circle cx="13" cy="-13" r="6.5" fill="#ff8a3d" stroke="#0c1220" stroke-width="1.6"/>':''}</g>`);
   }
   if(flight) pb.push(`<circle cx="${flight[0]}" cy="${flight[1]}" r="6.5" fill="#ff8a3d" stroke="#0c1220" stroke-width="1.6"/>`);
   gPlayers.innerHTML=pb.join('');
   return {i,prog};
 }
 
-/* ---------- UI ---------- */
-const CATS=['All','Ball screens','Handoffs','Off-ball screens','Cuts'];
-const st={play:PLAYS[0],T:0,playing:true,speed:1,cat:'All',lastStep:-1,last:0};
-const $=id=>document.getElementById(id);
+/* ---------- Sections ---------- */
+const SECTIONS=[
+  {k:'actions',t:'Actions',d:'Two-man games: ball screens and handoffs',ids:['pick-and-roll','pick-and-pop','slip-screen','ghost-screen','varejao-screen','dribble-handoff','get-action']},
+  {k:'screens',t:'Screens',d:'Off-ball screens that free shooters and cutters',ids:['pin-down','flare','ucla-cut','stagger','ram','zipper','flex','hammer','elevator']},
+  {k:'sets',t:'Sets',d:'Plays that chain actions together',ids:['horns','spain-pick-and-roll','double-drag','chicago','floppy','iverson']},
+  {k:'celtics',t:'Celtics',d:'2026-27 Celtics sets, drawn from this season\'s film breakdowns',ids:['bos-pp-double','bos-pass-screen-dho','bos-double-high-slip','bos-screen-chain','bos-force-switch','bos-wing-backscreen']}
+];
+const BYID={}; PLAYS.forEach(p=>BYID[p.id]=p);
+BYID['ucla-cut'].name='Back Screen (UCLA)';
+SECTIONS.forEach(s=>s.ids.forEach(id=>{BYID[id].sec=s.k;}));
+const ORDER=SECTIONS.flatMap(s=>s.ids.map(id=>BYID[id]));
 
-function renderCats(){
-  $('cats').innerHTML=CATS.map(c=>`<button class="cat ${c===st.cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+/* ---------- UI ---------- */
+const st={play:ORDER[0],T:0,playing:true,speed:1,sec:'actions',q:'',lastStep:-1,last:0};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderTabs(){
+  $('tabs').innerHTML=SECTIONS.map(s=>`<button class="tab ${s.k===st.sec&&!st.q?'on':''} ${s.k==='celtics'?'bos':''}" data-s="${s.k}">${s.t}<span>${s.ids.length}</span></button>`).join('');
 }
-function renderList(){
-  const items=PLAYS.filter(p=>st.cat==='All'||p.cat===st.cat);
-  $('list').innerHTML=items.map(p=>`<button class="item ${p===st.play?'on':''}" data-id="${p.id}"><small>${p.cat}</small><b>${p.name}</b></button>`).join('');
+function stripItems(){
+  if(st.q){const q=st.q.toLowerCase();return ORDER.filter(p=>(p.name+' '+p.tag+' '+p.cat).toLowerCase().includes(q));}
+  return SECTIONS.find(s=>s.k===st.sec).ids.map(id=>BYID[id]);
 }
+function renderStrip(){
+  const items=stripItems(); const sec=SECTIONS.find(s=>s.k===st.sec);
+  $('secdesc').textContent=st.q?(items.length+' match'+(items.length===1?'':'es')):sec.d;
+  $('strip').innerHTML=items.length?items.map((p,k)=>`<button class="card ${p===st.play?'on':''} ${p.team?'bos':''}" data-id="${p.id}"><i>${String(k+1).padStart(2,'0')}</i><b>${esc(p.name)}</b><small>${esc(st.q?SECTIONS.find(s=>s.k===p.sec).t:p.cat.replace('Celtics · ',''))}</small></button>`).join(''):'<div class="empty">No actions match that search.</div>';
+  const on=$('strip').querySelector('.card.on'); if(on){const c=$('strip');c.scrollTo({left:on.offsetLeft-c.clientWidth/2+on.clientWidth/2,behavior:'smooth'});}
+}
+function neighbors(p){const i=ORDER.indexOf(p);return [ORDER[(i-1+ORDER.length)%ORDER.length],ORDER[(i+1)%ORDER.length]];}
 function selectPlay(p,push=true){
   st.play=p; st.T=0; st.playing=true; st.lastStep=-1;
-  $('kicker').textContent=p.cat; $('title').textContent=p.name; $('tagline').textContent=p.tag;
+  if(!st.q) st.sec=p.sec;
+  document.body.classList.toggle('isbos',!!p.team);
+  $('kicker').textContent=SECTIONS.find(s=>s.k===p.sec).t+' · '+p.cat.replace('Celtics · ','');
+  $('title').textContent=p.name; $('tagline').textContent=p.tag;
   $('why').textContent=p.why; $('reads').innerHTML=p.reads.map(r=>`<li>${r}</li>`).join('');
-  $('steps').innerHTML=p.steps.map((s,k)=>`<li data-k="${k}"><span class="num">${k+1}</span><span>${s.text}</span></li>`).join('');
-  renderList(); updatePlay();
-  if(push){try{history.replaceState(null,'','#'+p.id);}catch(e){try{location.hash=p.id;}catch(_){}}}
-  const on=document.querySelector('.item.on'); if(on&&on.scrollIntoView&&window.innerWidth<900){on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+  $('steps').innerHTML=p.steps.map((s,k)=>`<li data-k="${k}"><span class="num">${k+1}</span><span>${esc(s.text)}</span></li>`).join('');
+  if(p.team){
+    const ids=Object.keys(p.setup);
+    $('bosbox').hidden=false;
+    $('roster').innerHTML=ids.map(id=>`<span class="chip"><b>${id}</b>${BOS[id]}</span>`).join('');
+    $('seen').textContent=p.seen;
+    $('srcs').innerHTML=p.src.map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
+    $('legendnote').textContent='Green circles are Celtics players (initials). The orange ring marks who has the ball.';
+  } else {
+    $('bosbox').hidden=true;
+    $('legendnote').textContent='1 = point guard, 2 = shooting guard, 3 = small forward, 4 = power forward, 5 = center. The orange ring marks who has the ball.';
+  }
+  const [pv,nx]=neighbors(p);
+  $('prevplay').innerHTML=`<small>Previous</small><b>‹ ${esc(pv.name)}</b>`; $('prevplay').dataset.id=pv.id;
+  $('nextplay').innerHTML=`<small>Next</small><b>${esc(nx.name)} ›</b>`; $('nextplay').dataset.id=nx.id;
+  $('dots').innerHTML=p.steps.map((_,k)=>`<button data-k="${k}" aria-label="Step ${k+1}"></button>`).join('');
+  $('dtab-bos').style.display=p.team?'':'none';
+  if(!p.team&&$('details').dataset.active==='bos') setPane('steps');
+  $('tagline').classList.remove('open');
+  try{localStorage.setItem('hoopsLast',p.id);}catch(e){}
+  renderTabs(); renderStrip(); updatePlay();
+  if(push){try{history.replaceState(null,'','#'+p.id);}catch(e){}}
 }
-function updatePlay(){$('play').innerHTML=st.playing?'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>Pause':'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2l11 6-11 6z"/></svg>Play';}
+function updatePlay(){const dp=document.getElementById('d-play');if(dp)dp.innerHTML=st.playing?'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>':'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2l11 6-11 6z"/></svg>';$('play').innerHTML=st.playing?'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>Pause':'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2l11 6-11 6z"/></svg>Play';}
 
 function frame(now){
   const dt=st.last?Math.min(64,now-st.last):0; st.last=now;
   const p=st.play;
   if(st.playing){ st.T+=dt*st.speed; if(st.T>=p.total) st.T=0; }
-  const {i,prog}=render(p,st.T);
+  const {i}=render(p,st.T);
   if(i!==st.lastStep){
     st.lastStep=i;
-    $('caption').innerHTML=`<span class="n">${i+1}/${p.steps.length}</span>${p.steps[i].text}`;
+    $('caption').innerHTML=`<span class="n">${i+1}/${p.steps.length}</span>${esc(p.steps[i].text)}`;
     [...$('steps').children].forEach((li,k)=>{li.classList.toggle('on',k===i);li.classList.toggle('done',k<i);});
+    [...$('dots').children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);});
   }
   $('progbar').style.width=(100*clamp(st.T/(p.total-HOLD))).toFixed(1)+'%';
   requestAnimationFrame(frame);
 }
-
 function goStep(k){const p=st.play;k=clamp(k,0,p.steps.length-1);st.T=p.starts[k]+1;st.lastStep=-1;}
+function stepPlay(dir){const [pv,nx]=neighbors(st.play);st.q='';$('search').value='';document.body.classList.remove('searching');selectPlay(dir<0?pv:nx);keepCourtInView();}
+function keepCourtInView(){if(window.innerWidth>760)return;const top=document.querySelector('.top');const h=getComputedStyle(top).position==='sticky'?top.offsetHeight:0;const r=$('title').getBoundingClientRect();if(r.top<h||r.top>window.innerHeight*.5){window.scrollTo({top:window.scrollY+r.top-h-36,behavior:'smooth'});}}
+function setPane(k){$('details').dataset.active=k;[...$('dtabs').children].forEach(b=>b.classList.toggle('on',b.dataset.pane===k));}
 
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;st.cat=b.dataset.c;renderCats();renderList();});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;selectPlay(PLAYS.find(p=>p.id===b.dataset.id));});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.q='';$('search').value='';st.sec=b.dataset.s;const s=SECTIONS.find(x=>x.k===st.sec);selectPlay(BYID[s.ids[0]]);});
+$('strip').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;selectPlay(BYID[b.dataset.id]);});
+$('search').addEventListener('input',e=>{st.q=e.target.value.trim();renderTabs();renderStrip();});
 $('steps').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;goStep(+li.dataset.k);});
 $('play').onclick=()=>{st.playing=!st.playing;updatePlay();};
 $('restart').onclick=()=>{st.T=0;st.lastStep=-1;st.playing=true;updatePlay();};
 $('next').onclick=()=>{const {i}=stateAt(st.play,st.T);goStep(i+1>=st.play.steps.length?0:i+1);};
 $('prev').onclick=()=>{const p=st.play;const {i,prog}=stateAt(p,st.T);goStep(prog>.2?i:i-1);};
+$('prevplay').onclick=()=>stepPlay(-1);
+$('nextplay').onclick=()=>stepPlay(1);
 const SPEEDS=[.5,1,1.5];
 $('speed').onclick=()=>{st.speed=SPEEDS[(SPEEDS.indexOf(st.speed)+1)%SPEEDS.length];$('speed').textContent=st.speed+'×';};
 document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
   if(e.key===' '){e.preventDefault();$('play').click();}
   else if(e.key==='ArrowRight'){$('next').click();}
   else if(e.key==='ArrowLeft'){$('prev').click();}
+  else if(e.key==='ArrowDown'||e.key==='j'){e.preventDefault();stepPlay(1);}
+  else if(e.key==='ArrowUp'||e.key==='k'){e.preventDefault();stepPlay(-1);}
 });
+/* swipe on the court to change plays */
+(()=>{let x0=null,y0=0;const el=$('courtwrap');
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>55&&Math.abs(dy)<45){stepPlay(dx<0?1:-1);}},{passive:true});
+})();
 
 $('legend').innerHTML=[
   ['Cut',`<line x1="2" y1="8" x2="30" y2="8" stroke="${COLORS.cut}" stroke-width="2.4" marker-end="url(#lg-cut)"/>`],
   ['Dribble',`<path d="M2,8 L6,4 L12,12 L18,4 L24,12 L28,8 L31,8" fill="none" stroke="${COLORS.drib}" stroke-width="2.2" marker-end="url(#lg-drib)"/>`],
   ['Pass',`<line x1="2" y1="8" x2="30" y2="8" stroke="${COLORS.pass}" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#lg-pass)"/>`],
+  ['Shot',`<line x1="2" y1="8" x2="30" y2="8" stroke="${COLORS.pass}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.1 6" marker-end="url(#lg-pass)"/>`],
   ['Screen',`<line x1="2" y1="8" x2="30" y2="8" stroke="${COLORS.scr}" stroke-width="2.4"/><line x1="31" y1="1" x2="31" y2="15" stroke="${COLORS.scr}" stroke-width="3.5" stroke-linecap="round"/>`],
   ['Handoff',`<line x1="16" y1="1" x2="16" y2="15" stroke="${COLORS.pass}" stroke-width="2.6" stroke-linecap="round"/><line x1="22" y1="1" x2="22" y2="15" stroke="${COLORS.pass}" stroke-width="2.6" stroke-linecap="round"/>`]
 ].map(([n,g])=>`<span><svg viewBox="0 0 38 16"><defs>${['cut','drib','pass'].map(k=>`<marker id="lg-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${COLORS[k]}"/></marker>`).join('')}</defs>${g}</svg>${n}</span>`).join('');
 
-function fromHash(){const h=(location.hash||'').slice(1);return PLAYS.find(p=>p.id===h);}
+function fromHash(){const h=(location.hash||'').slice(1);return BYID[h];}
 window.addEventListener('hashchange',()=>{const p=fromHash();if(p&&p!==st.play)selectPlay(p,false);});
-renderCats(); selectPlay(fromHash()||PLAYS[0],false);
+selectPlay(fromHash()||(()=>{try{return BYID[localStorage.getItem('hoopsLast')];}catch(e){return null;}})()||ORDER[0],false);
 requestAnimationFrame(frame);
+/* ---------- mobile extras ---------- */
+$('d-play').onclick=()=>$('play').click();
+$('d-prev').onclick=()=>$('prev').click();
+$('d-next').onclick=()=>$('next').click();
+$('d-prevplay').onclick=()=>stepPlay(-1);
+$('d-nextplay').onclick=()=>stepPlay(1);
+$('d-speed').onclick=()=>{$('speed').click();$('d-speed').textContent=$('speed').textContent;};
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goStep(+b.dataset.k);});
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPane(b.dataset.pane);});
+$('tagline').addEventListener('click',()=>$('tagline').classList.toggle('open'));
+$('searchbtn').onclick=()=>{const on=document.body.classList.toggle('searching');if(on){$('search').focus();}else{$('search').value='';st.q='';renderTabs();renderStrip();}};
+$('search').addEventListener('blur',()=>{if(!$('search').value)document.body.classList.remove('searching');});
+$('strip').addEventListener('click',()=>{document.body.classList.remove('searching');keepCourtInView();});
+let flashT;
+$('courtwrap').addEventListener('click',()=>{st.playing=!st.playing;updatePlay();const f=$('flash');f.innerHTML=st.playing?'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2l11 6-11 6z"/></svg>':'<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>';f.classList.add('show');clearTimeout(flashT);flashT=setTimeout(()=>f.classList.remove('show'),60);});
+(()=>{let seen=false;try{seen=localStorage.getItem('hoopsHint')==='1';}catch(e){}
+  if(!seen&&window.innerWidth<=760){const t=$('toast');t.hidden=false;setTimeout(()=>{t.hidden=true;},4200);try{localStorage.setItem('hoopsHint','1');}catch(e){}}})();
+window.__snap=(id,T)=>{const p=BYID[id];selectPlay(p,false);st.playing=false;st.T=T;render(p,T);return p.starts.map((s,k)=>s+p.steps[k].dur);};
 
-/* test hook */
-window.__snap=(id,T)=>{const p=PLAYS.find(x=>x.id===id);st.playing=false;selectPlay(p,false);st.playing=false;st.T=T;render(p,T);return p.starts.map((s,k)=>s+p.steps[k].dur);};
 </script>
 </body>
 </html>
