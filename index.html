@@ -691,6 +691,144 @@ PLAYS.push(
 }
 );
 
+/* ---------- Common NBA sets ---------- */
+PLAYS.push(
+{
+  id:'horns-flare', name:'Horns Flare', cat:'Horns series',
+  tag:'From Horns, the guard passes to one elbow and gets a flare screen from the other big, fading away for a skip-pass three.',
+  setup:{1:[250,412],2:S.LC,3:S.RC,4:S.LE,5:S.RE}, ball:'1',
+  steps:[
+    {text:'1 brings it up into the Horns look: bigs at both elbows, shooters in both corners.', acts:[{p:'1',to:[250,335],s:'drib'}]},
+    {text:'5 lifts a step and 1 passes to him at the right elbow.', dur:1400, acts:[
+      {p:'5',to:[322,232],s:'cut',at:[0,.5]},
+      {pass:['1','5'],at:[.45,1]}]},
+    {text:'4 comes up and sets a flare screen on 1\'s defender. 1 fades away from the ball toward the left wing.', dur:2000, acts:[
+      {p:'4',to:[208,290],s:'scr',bar:80,bs:-1,at:[0,.45]},
+      {p:'1',to:[72,262],via:[150,372],s:'cut',at:[.35,1]}]},
+    {text:'5 throws the skip pass over the top to 1 for three.', acts:[{pass:['5','1']}]}
+  ],
+  why:'Every defender is watching the big with the ball at the elbow. 1\'s defender has to chase through a screen while running away from the ball, and the closest help is a corner defender who can\'t leave his shooter.',
+  reads:[
+    '<b>1\'s defender gets screened:</b> skip pass for the three.',
+    '<b>4\'s defender helps on the flare:</b> 4 slips to the rim for a pass from 5.',
+    '<b>Defense switches:</b> 5 dribbles at 4 for a handoff, or 1 posts the bigger defender.'
+  ]
+},
+{
+  id:'horns-twist', name:'Horns Twist', cat:'Horns series',
+  tag:'From Horns, the guard uses one big\'s ball screen, then the other big screens to send him straight back the other way.',
+  setup:{1:[250,412],2:S.LC,3:S.RC,4:S.LE,5:S.RE}, ball:'1',
+  steps:[
+    {text:'1 brings it up into Horns.', acts:[{p:'1',to:[250,335],s:'drib'}]},
+    {text:'5 steps up and sets a ball screen on 1\'s right side.', acts:[{p:'5',to:[284,310],s:'scr',bar:70,bs:1}]},
+    {text:'1 goes right off 5. The defense is set up to stop the drive that way, and 5 dives to the block.', dur:1700, acts:[
+      {p:'1',to:[352,318],via:[315,350],s:'drib'},
+      {p:'5',to:[330,108],via:[300,200],s:'cut',at:[.3,1]}]},
+    {text:'4 "twists" over and sets a second screen on 1\'s other side.', dur:1600, acts:[{p:'4',to:[316,340],via:[230,300],s:'scr',bar:110,bs:-1}]},
+    {text:'1 crosses back left off 4\'s screen, and 4 rolls down the middle.', dur:1900, acts:[
+      {p:'1',to:[150,300],via:[290,392],s:'drib'},
+      {p:'4',to:[228,92],via:[270,220],s:'cut',at:[.3,1]}]},
+    {text:'The help is all on the right side, so 1 hits 4 rolling to the rim.', acts:[{pass:['1','4']}]}
+  ],
+  why:'Pick-and-roll coverage is built for one direction. The twist flips the angle right after the defense commits, so the on-ball defender is on the wrong side and the big defending the second screen has to guard a ball handler already moving downhill.',
+  reads:[
+    '<b>Defense ices (forces 1 away from the first screen):</b> the twist screen sends him right back into the middle.',
+    '<b>4\'s defender jumps out high:</b> 4 rolls behind him for a pocket pass or lob.',
+    '<b>Defense switches both screens:</b> look for the big defender now stuck on 1.'
+  ]
+},
+{
+  id:'pistol', name:'Pistol', cat:'Transition',
+  tag:'Early offense on one side of the floor: the guard hands off to the wing, then the trailing big sets a ball screen. Also called "21."',
+  setup:{1:[320,412],2:S.RC,3:S.LC,4:S.LW,5:[205,398]}, ball:'1',
+  steps:[
+    {text:'1 pushes the ball toward the right wing. 2 lifts up from the corner to meet him.', dur:1700, acts:[
+      {p:'1',to:[388,302],s:'drib'},
+      {p:'2',to:[420,262],via:[475,150],s:'cut',at:[.25,1]}]},
+    {text:'1 hands off to 2 and clears through to the corner.', dur:1700, acts:[
+      {pass:['1','2'],h:true,at:[0,.35]},
+      {p:'1',to:[455,38],via:[470,240],s:'cut',at:[.3,1]}]},
+    {text:'5 runs in behind the play and sets a ball screen for 2.', acts:[{p:'5',to:[372,294],via:[290,380],s:'scr',bar:60,bs:-1}]},
+    {text:'2 turns the corner toward the middle and 5 rolls to the rim.', dur:1900, acts:[
+      {p:'2',to:[220,250],via:[355,380],s:'drib'},
+      {p:'5',to:[282,86],via:[345,200],s:'cut',at:[.3,1]}]},
+    {text:'2 hits 5 on the roll, or kicks out to 1 in the corner.', acts:[{pass:['2','5']}]}
+  ],
+  why:'It gets a ball screen before the defense is set, with the strong side already cleared out. The handoff puts 2 in motion, the corner is filled by the guard who just gave up the ball, and the trailing big arrives at full speed.',
+  reads:[
+    '<b>2\'s defender trails the handoff:</b> 2 can attack before the screen even comes.',
+    '<b>Corner defender helps on the roll:</b> kick to 1 for the corner three.',
+    '<b>Defense switches the ball screen:</b> 5 seals the smaller defender, or 2 attacks the big.'
+  ]
+},
+{
+  id:'split-action', name:'Split Action', cat:'Post actions',
+  tag:'The ball goes into the post, and the two perimeter players nearby screen for each other. Made famous by Golden State.',
+  setup:{1:S.TOP,2:S.RW,5:[345,105],3:S.LW,4:S.LC}, ball:'1',
+  steps:[
+    {text:'1 swings it to 2 on the right wing.', acts:[{pass:['1','2']}]},
+    {text:'2 feeds 5 in the post on the right block.', acts:[{pass:['2','5']}]},
+    {text:'2 runs up and screens for 1. 1 comes off it toward the wing where 2 just was.', dur:2000, acts:[
+      {p:'2',to:[288,312],via:[360,260],s:'scr',bar:70,bs:1,at:[0,.45]},
+      {p:'1',to:[428,236],via:[330,362],s:'cut',at:[.35,1]}]},
+    {text:'Both defenders follow 1, so 2 slips to the rim behind them.', dur:1500, acts:[{p:'2',to:[275,88],via:[265,200],s:'cut'}]},
+    {text:'5 picks the open man: 2 cutting, or 1 spotting up for three.', acts:[{pass:['5','2']}]}
+  ],
+  why:'The post player is a passer with a clear view of both cutters. The two defenders on the split have to talk and switch on the fly, and if they both chase the shooter, the screener is wide open at the rim.',
+  reads:[
+    '<b>1\'s defender trails:</b> 1 is open on the wing for three.',
+    '<b>Both defenders go with 1:</b> 2 slips to the rim.',
+    '<b>Defense switches:</b> 2 seals his smaller defender, or 5 attacks one-on-one.'
+  ]
+},
+{
+  id:'delay', name:'Delay', cat:'Cuts',
+  tag:'A five-out look with a passing big at the top of the key. Wings fake a handoff and cut backdoor into an empty paint.',
+  setup:{1:[170,330],2:S.RW,3:S.RC,4:S.LC,5:S.RE}, ball:'1',
+  steps:[
+    {text:'5 lifts from the elbow to the top of the key.', acts:[{p:'5',to:[262,322],via:[300,280],s:'cut'}]},
+    {text:'1 passes to 5 and spaces out to the left wing.', dur:1700, acts:[
+      {pass:['1','5'],at:[0,.4]},
+      {p:'1',to:[78,238],via:[120,320],s:'cut',at:[.35,1]}]},
+    {text:'2 steps up as if he\'s coming for a handoff from 5. His defender jumps out to beat him to it.', acts:[{p:'2',to:[362,290],via:[410,265],s:'cut'}]},
+    {text:'2 plants and cuts backdoor to the rim.', dur:1600, acts:[{p:'2',to:[275,82],via:[410,160],s:'cut'}]},
+    {text:'5 bounces it to 2 for the layup. Nobody is home in the paint to help.', acts:[{pass:['5','2']}]}
+  ],
+  why:'With the center at the top and four players spaced around the arc, the paint is empty. Any defender who overplays a handoff is beaten by one cut, and the only help defender who could stop it is guarding the passer.',
+  reads:[
+    '<b>Defender denies the handoff:</b> backdoor cut.',
+    '<b>Defender sags off:</b> take the handoff and shoot or drive.',
+    'The other wing can run the same read on the left side if the first one isn\'t open.'
+  ]
+},
+{
+  id:'weave', name:'Weave', cat:'Handoffs',
+  tag:'A chain of dribble handoffs across the top of the floor. Each player hands off and fills the spot the next one left.',
+  setup:{1:S.LS,2:S.RW,3:S.LW,4:S.LC,5:S.RB}, ball:'1',
+  steps:[
+    {text:'1 dribbles right. 2 comes up from the wing to meet him and takes the handoff.', dur:1800, acts:[
+      {p:'1',to:[300,328],s:'drib',at:[0,.6]},
+      {p:'2',to:[336,336],via:[410,300],s:'cut',at:[0,.55]},
+      {pass:['1','2'],h:true,at:[.6,.85]}]},
+    {text:'1 fills out to the right wing. 2 dribbles back to the left as 3 comes up to meet him.', dur:1900, acts:[
+      {p:'1',to:[425,228],via:[365,290],s:'cut',at:[.1,.8]},
+      {p:'2',to:[208,330],s:'drib',at:[0,.6]},
+      {p:'3',to:[172,336],via:[90,300],s:'cut',at:[0,.55]},
+      {pass:['2','3'],h:true,at:[.6,.85]}]},
+    {text:'2 fills the left wing. 3 turns the corner off the handoff and attacks the middle.', dur:1800, acts:[
+      {p:'2',to:[75,228],via:[135,290],s:'cut',at:[.1,.8]},
+      {p:'3',to:[245,118],via:[205,250],s:'drib'}]},
+    {text:'5\'s defender steps up to stop 3, so 3 drops it off to 5.', acts:[{pass:['3','5']}]}
+  ],
+  why:'Every handoff is also a screen, and the defense has to decide over and over whether to switch, chase or go under. One defender who is late or talks too slow gives up a downhill drive.',
+  reads:[
+    '<b>Defender goes under a handoff:</b> catch and shoot.',
+    '<b>Defender jumps a handoff:</b> fake it and drive, or the receiver cuts backdoor.',
+    '<b>Defense switches everything:</b> keep weaving until a slower defender ends up on the ball.'
+  ]
+}
+);
+
 /* ---------- Boston Celtics 2026-27 (from this season's film breakdowns) ---------- */
 const BOS = {
   JT:'Jayson Tatum', DW:'Derrick White', PP:'Payton Pritchard', PG:'Paul George', SH:'Sam Hauser',
@@ -1013,7 +1151,7 @@ function render(play,T){
 const SECTIONS=[
   {k:'actions',t:'Actions',d:'Two-man games: ball screens and handoffs',ids:['pick-and-roll','pick-and-pop','slip-screen','ghost-screen','varejao-screen','dribble-handoff','get-action']},
   {k:'screens',t:'Screens',d:'Off-ball screens that free shooters and cutters',ids:['pin-down','flare','ucla-cut','stagger','ram','zipper','flex','hammer','elevator']},
-  {k:'sets',t:'Sets',d:'Plays that chain actions together',ids:['horns','spain-pick-and-roll','double-drag','chicago','floppy','iverson']},
+  {k:'sets',t:'Sets',d:'Plays that chain actions together',ids:['horns','horns-flare','horns-twist','spain-pick-and-roll','pistol','double-drag','chicago','split-action','delay','weave','floppy','iverson']},
   {k:'celtics',t:'Celtics',d:'2026-27 Celtics sets, drawn from this season\'s film breakdowns',ids:['bos-pp-double','bos-pass-screen-dho','bos-double-high-slip','bos-screen-chain','bos-force-switch','bos-wing-backscreen']}
 ];
 const BYID={}; PLAYS.forEach(p=>BYID[p.id]=p);
